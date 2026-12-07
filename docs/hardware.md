@@ -1,0 +1,71 @@
+# Hardware overview
+
+What is connected to what, in the two supported set-ups. Detail for each set-up: [wiring.md](wiring.md) (ESP-Prog) and
+[box.md](box.md) (expansion box). Limits and what was measured: [safety.md](safety.md).
+
+## Official sources (Unitree)
+
+- Dex1-1 gripper: <https://support.unitree.com/home/en/dex1-1_gripper> (last updated 2026-11-02 when this was written)
+- Dex1-1 SDK tutorial: <https://support.unitree.com/home/en/dex1-1_gripper/dex1_1> (last updated 2026-11-30)
+- Vendor service and frame layout (BSD 3-Clause): <https://github.com/unitreerobotics/dex1_1_service>, see [NOTICE](../NOTICE)
+
+The support site refused an automated fetch (access restricted), so the facts below were copied by hand from those pages by the author
+on 2026-12-07. Check the pages if a number matters. This package does **not** use Unitree's `serial2dds` service; it speaks the
+RS485 frames directly.
+
+## The hand (from the official page)
+
+| Item | Value |
+|---|---|
+| Type | parallel two-finger gripper, one Unitree M4010 motor |
+| Weight / size | 550 g, 143 x 78 x 67 mm |
+| Max opening / speed | 90 mm, 150 mm/s |
+| Payload | 1 to 5 kg |
+| Control modes (motor) | position, velocity, torque, stiffness, damping |
+
+Not on those pages, and **not documented in this repository either**: the hand's connector and pinout, wire colours, the supply
+current. Measured here: 24.0-24.5 V at the hand while it ran, 6 Mbaud RS485, motor id 7 on every hand tested.
+
+## Set-up A: ESP-Prog + MAX3485 (`--transport espprog`, default)
+
+```mermaid
+flowchart LR
+    PC["Computer<br/>(Linux or macOS)<br/>runs dex1"] -- USB --> EP["ESP-Prog<br/>FT2232H 0403:6010<br/>channel A + channel B"]
+    EP -- "ch A: data + EN (TDI, TMS)" --> MAX["MAX3485 board<br/>(RXD = input, TXD = output)"]
+    MAX -- "ch B: received data (ESP_TXD)" --> EP
+    MAX -- "RS485 A / B + common ground" --> HAND["Dex1-1 hand<br/>(id 7, 6 Mbaud)"]
+    PSU["Hand power<br/>(24.0-24.5 V read back from the hand;<br/>the source is not documented here)"] --> HAND
+```
+
+- Channel A writes the data and the driver-enable line as one clocked stream; channel B is a plain UART used only to receive. Pins: [wiring.md](wiring.md).
+- The MAX3485 board's RXD terminal is its **input**, TXD its **output**. Wiring them the other way round is the easy mistake.
+- One ESP-Prog serves **one hand** (one bus, one id) with this software. Two hands on one ESP-Prog is not implemented or tested.
+- How the MAX3485 board and the ESP-Prog are powered, and the ESP-Prog's voltage jumper, are **not documented here**. Ask the person who built the adapter.
+
+## Set-up B: Unitree expansion box (`--transport box`)
+
+```mermaid
+flowchart LR
+    PC["Computer<br/>runs dex1"] -- "USB (two serial ports,<br/>WCH CH343 1a86:55ec)" --> BOX["Expansion box<br/>CH1 and CH2"]
+    AC["24 V AC adapter"] --> BOX
+    BOX -- "CH1 (RS485)" --> H1["Dex1-1 hand"]
+    BOX -- "CH2 (RS485)" --> H2["Dex1-1 hand"]
+```
+
+- The box turns the RS485 line around by itself, so the software just writes a frame and reads the reply. Without the AC adapter nothing answers.
+- Each channel appears as its own USB serial port, so **two hands** can run side by side (`dex1 gui --transport box`: Hand 1 / Hand 2 / Both).
+- Both hands answer as motor id 7, so the port is the only way to tell them apart. Which port is the right hand is **not known to the software**
+  and changes between set-ups; a person finds out by watching which hand closes. See [box.md](box.md).
+- Cabling between the box and the hand (connector names, whether the hand's power comes through the box) is **not documented here**.
+- On macOS the box needs one USB vendor request before it answers; the package sends it (needs `pyusb` and `libusb`, `pip install -e ".[box]"`).
+
+## How you know it is wired right
+
+1. `dex1 selftest`: no hardware, proves the install.
+2. `dex1 probe` (add `--transport box` for the box): read-only. A good answer looks like
+   `id=7 OK  q=-0.100 rad  temp 27/20 C  24.5 V  MError 0x0`. No answer means wiring, power or port, not software.
+3. Then the person runs the preflight; see [runbook.md](runbook.md).
+
+## Not covered / unverified
+
+The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, and any pinout or colour table.
