@@ -23,6 +23,10 @@ RS485 frames directly.
 | Payload | 1 to 5 kg |
 | Control modes (motor) | position, velocity, torque, stiffness, damping |
 
+A second official table, pasted by the author on 2026-12-07 (page not named), gives the same size, weight and 90 mm stroke, but different
+speed and force figures: **grip force 5 to 120 N (adjustable)** and **speed 50 to 375 mm/s (adjustable)**. The page above says 150 mm/s and a
+1 to 5 kg payload. The two disagree and nobody has checked which is current; do not rely on either number for a design decision.
+
 Stated by the author on 2026-12-07 (from memory, not measured or checked against a datasheet by Claude): the hand's connector is **XT30 2+2**,
 and the hand runs on **24 V** (the author suggests taking it from the G1's supply; the current is not known). Measured here: 24.0-24.5 V at
 the hand while it ran, 6 Mbaud RS485, motor id 7 on every hand tested.
@@ -38,6 +42,7 @@ the instrument's resolution and whether it caught short peaks are not recorded):
 | Powered, idle | 0.03 A |
 | Idle, connected (probe done, GUI open) | 0.04 A |
 | Closing (preflight auto zero), no load | 0.05 A |
+| Closing, maximum seen (later report; whether anything was gripped was not stated) | 0.2 A |
 | Opening (after the preflight passed), no load | 0.05 A |
 
 The author first reported 0.5 A for closing and opening, then corrected both to 0.05 A the same day (the 0.05 A figures are the ones kept here).
