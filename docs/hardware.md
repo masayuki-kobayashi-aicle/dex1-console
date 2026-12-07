@@ -30,7 +30,20 @@ the hand while it ran, 6 Mbaud RS485, motor id 7 on every hand tested.
 Pin use, stated by the author on 2026-12-07 (inferred from wire thickness, not checked by Claude against the hand): the **XT30 part is power and
 ground** (the thick wires), and the **2-pin signal part of the 2+2 is RS485 A and B**.
 
-Still **not documented**: which of the two signal pins is A and which is B, and the supply current.
+Supply current, measured on 2026-12-07 on a bench supply at 24 V (one hand, ESP-Prog set-up, read by the author from the supply's display;
+the instrument's resolution and whether it caught short peaks are not recorded):
+
+| State | Current |
+|---|---|
+| Powered, idle | 0.03 A |
+| Idle, connected (probe done, GUI open) | 0.04 A |
+| Closing (preflight auto zero) | 0.5 A |
+| Opening (after the preflight passed) | 0.5 A |
+
+Not measured: a finger blocked by an object (the largest value is expected there), and short peaks at the start of a move. Do not size a
+supply from these figures alone.
+
+Still **not documented**: which of the two signal pins is A and which is B.
 
 ## Set-up A: ESP-Prog + MAX3485 (`--transport espprog`, default)
 
@@ -75,5 +88,5 @@ flowchart LR
 
 ## Not covered / unverified
 
-The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, which signal pin is A and which is B, and the supply current.
+The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, which signal pin is A and which is B, and the current with a blocked finger.
 Wire colours: the author said on 2026-12-07 that colours do not matter and gave none; none are recorded.
