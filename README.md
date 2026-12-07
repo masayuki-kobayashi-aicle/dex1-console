@@ -21,7 +21,7 @@ The repository is `dex1-console`; the Python package is `dex1-rs485` and the com
 ## Status
 
 Measured on **one right hand (id 7)**, 6 Mbaud, on a Linux host and on a Mac (full stroke on both; through the official box on a Mac: preflight and open / close, see docs/box.md).
-Unverified: the left hand, other ids, long runs and thermal behaviour (see [docs/wiring.md](docs/wiring.md)). The default safety limits come from that one hand.
+Every run on a real hand is listed with its date in [docs/safety.md](docs/safety.md#what-was-measured-and-what-was-not); unverified: the left hand, other ids, long runs and thermal behaviour (wiring: [docs/wiring.md](docs/wiring.md)). The default safety limits come from that one hand.
 
 ## Install
 
@@ -82,7 +82,7 @@ grouped by job, colour-coded, filterable, and can be saved to a text file. It ne
   soft hand may lag the command and trip the tracking-error stop.
 - *Auto zero* closes the finger slowly until it stops moving (position only; no current is read) and calls that point 0. The
   offset lives in the session only: it is not written to the hand and is gone when you disconnect. It starts without a question (look at the hand
-  afterwards), and moves wait for a new preflight. **Its parameters are choices, not measurements, and it has not run on a real hand.**
+  afterwards), and moves wait for a new preflight. **Its parameters are choices, not measurements. It has run on real hands (see the table in docs/safety.md) with a person checking the closed fingers.**
 
 The GUI listens on `127.0.0.1` only (there is no option for other addresses), checks the Host header, and requires a
 per-run token on every command, so a web page you happen to have open cannot move the hand. The buttons that move the hand stay
