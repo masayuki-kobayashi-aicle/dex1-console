@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 (2026-12-07, pre-release)
+
+Documentation only; no code change.
+
+- `docs/safety.md`: one dated table of every real-hardware run, replacing the contradictory verified / unverified statements.
+- `docs/hardware.md`: power of the ESP-Prog and MAX3485, XT30PW(2+2) connector, 24 V supply, the box can power the hand, current measured at 24 V (idle 0.03-0.04 A, free close / open 0.05 A, gripping an object 0.2 A; official peak 3.5 A), the official spec table (grip force 5-120 N, speed 50-375 mm/s), and the measured A/B mapping to the box terminals. Each item says who stated or measured it.
+
 ## 0.2.1 (2026-12-07, pre-release)
 
 - Safety: `dex1 move` and `dex1 cycle` on a real transport now run the preflight first (the zero and the visual check live in one process only); without a terminal they send nothing and exit 2. `--transport mock` is unchanged.
