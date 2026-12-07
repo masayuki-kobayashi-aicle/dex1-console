@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Official expansion box: `--transport box` (CH1 / CH2, `pip install -e ".[box]"`; on macOS one WCH vendor request is sent so the box answers), with port auto-detect and `--box-port`. See docs/box.md for what has and has not been measured.
+- `dex1 gui --transport box` manages both hands in one page (Hand 1 / Hand 2 / Both), each on its own port, with the steps (connect, setup, move) shown and the reason a button is locked.
+- `dex1 gui` with two hands: a Stop pressed while a Both move is starting now wins (nothing moves); a double click starts one sequence, not two; a failed connect no longer leaves its port in the config; the pyserial-missing error is translated; every box on the USB bus is switched on, not the first one.
+
 ## 0.1.1 (2026-11-24, pre-release)
 
 - Fix: `dex1 gui --no-log` was accepted but ignored, and the GUI always wrote a JSONL log. It now writes none (the log view and

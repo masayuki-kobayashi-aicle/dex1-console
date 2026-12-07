@@ -59,7 +59,7 @@ def run_preflight(ctrl: Controller, io: Prompter) -> list[Stage]:
     seen = [d for d in delays if d is not None]
     median = statistics.median(seen) if seen else 0.0
     link_ok = len(got) / PROBES >= MIN_REPLY_RATE and median <= MAX_MEDIAN_FIRST_RX_MS
-    if not record(Stage(t("st_link"), link_ok, t("link_detail", n=len(got), total=PROBES, ms=median), t("link_fix"))):
+    if not record(Stage(t("st_link"), link_ok, t("link_detail", n=len(got), total=PROBES, ms=median), ctrl.link.transport.link_fix() or t("link_fix"))):
         return stages
     last = got[-1]
     lim = ctrl.limits

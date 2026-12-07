@@ -26,6 +26,7 @@ zero_stall_move_rad = 0.01
 zero_tolerance_rad = 0.5
 
 [transport]
-kind = "espprog"      # or "mock"
-port_b = "auto"       # or e.g. "/dev/ttyUSB1"
+kind = "espprog"      # "espprog" (ESP-Prog + MAX3485), "box" (Unitree's expansion box) or "mock"
+port_b = "auto"       # espprog: or e.g. "/dev/ttyUSB1"
+port = "auto"         # box: or e.g. "/dev/cu.usbmodem31601" (macOS), "/dev/rcom_ch1" (Linux)
 baud = 6000000

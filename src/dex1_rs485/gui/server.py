@@ -8,6 +8,7 @@ Safe by construction for a machine that moves a robot hand:
 from __future__ import annotations
 
 import hmac
+import itertools
 import json
 import queue
 import secrets
@@ -20,12 +21,14 @@ from urllib.parse import parse_qs, urlparse
 from ..config import Config
 from ..i18n import language, t
 from .events import EventBus
+from .group import HandGroup
 from .session import HandSession
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 MAX_BODY = 4096
 HEARTBEAT_S = 15.0
+HAND_NAMES = ("hand1", "hand2")  # numbered in the order the page lists them; which one is the right or left hand is for a person to check
 CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:"
 
 
@@ -33,11 +36,18 @@ class GuiServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, port: int, session: HandSession, bus: EventBus) -> None:
+    def __init__(self, port: int, target: "HandSession | HandGroup", bus: EventBus) -> None:
+        """`target` is one hand (a HandSession) or a HandGroup of several."""
         super().__init__((HOST, port), Handler)
-        self.session, self.bus, self.token = session, bus, secrets.token_urlsafe(16)
+        self.group = target if isinstance(target, HandGroup) else HandGroup([target], bus)
+        self.bus, self.token = bus, secrets.token_urlsafe(16)
         self.hosts = {f"{HOST}:{self.server_port}", f"localhost:{self.server_port}"}
         self.closing = threading.Event()
+
+    @property
+    def session(self) -> HandSession:
+        """The first hand (the only one in single-hand mode)."""
+        return next(iter(self.group.sessions.values()))
 
     @property
     def url(self) -> str:
@@ -99,7 +109,8 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             for event in past:
                 self._write_event(event)
-            self._write_event({"type": "state", **self.server.session.state()})
+            for event in self.server.group.states():
+                self._write_event(event)
             while not self.server.closing.is_set():
                 try:
                     self._write_event(q.get(timeout=HEARTBEAT_S))
@@ -146,19 +157,24 @@ class Handler(BaseHTTPRequestHandler):
         return params if isinstance(params, dict) else None
 
     def _dispatch(self, action: str, params: dict) -> tuple[int, dict]:
-        session = self.server.session
-        if action == "answer":
-            qid, value = params.get("qid"), params.get("value")
-            ok = isinstance(qid, int) and value in ("ok", "yes", "no") and session.prompter.answer(qid, value)
-            return (200, {"ok": True}) if ok else (409, {"error": "no such question"})
-        return session.do(action, params)
+        return self.server.group.dispatch(action, params)
+
+
+def build_group(cfg: Config, bus: EventBus, skip_preflight: bool = False, write_log: bool = True) -> HandGroup:
+    """Two hands (Hand 1, Hand 2) for the expansion box when no port was fixed on the command line: both answer as
+    motor id 7, so each hand needs its own serial port, chosen in the page. `--box-port` keeps the single-hand mode."""
+    if cfg.transport.kind == "box" and cfg.transport.port == "auto":
+        ids = itertools.count(1)  # question ids are unique across the hands
+        return HandGroup([HandSession(cfg, bus, skip_preflight, write_log=write_log, name=name, port_required=True, ids=ids)
+                          for name in HAND_NAMES], bus)
+    return HandGroup([HandSession(cfg, bus, skip_preflight, write_log=write_log)], bus)
 
 
 def serve(cfg: Config, port: int = DEFAULT_PORT, open_browser: bool = True, skip_preflight: bool = False,
           write_log: bool = True) -> int:
     bus = EventBus()
-    session = HandSession(cfg, bus, skip_preflight, write_log=write_log)
-    server = GuiServer(port, session, bus)
+    group = build_group(cfg, bus, skip_preflight, write_log)
+    server = GuiServer(port, group, bus)
     print(t("gui_url", url=server.url), flush=True)
     if open_browser:
         webbrowser.open(server.url)
@@ -168,6 +184,6 @@ def serve(cfg: Config, port: int = DEFAULT_PORT, open_browser: bool = True, skip
         pass
     finally:
         server.closing.set()
-        session.close()
+        group.close()
         server.server_close()
     return 0

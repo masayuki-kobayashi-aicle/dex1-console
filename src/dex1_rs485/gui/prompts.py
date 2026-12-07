@@ -11,14 +11,17 @@ ANSWER_TIMEOUT_S = 600.0
 
 
 class WebPrompter:
-    def __init__(self, bus: EventBus, timeout_s: float = ANSWER_TIMEOUT_S) -> None:
-        self.bus, self.timeout_s = bus, timeout_s
-        self._ids = itertools.count(1)
+    def __init__(self, bus: EventBus, timeout_s: float = ANSWER_TIMEOUT_S, hand: str | None = None,
+                 ids: "itertools.count | None" = None) -> None:
+        """`hand` names the hand the questions are about; `ids` is shared by the prompters of one GUI so a question id is
+        unique across hands."""
+        self.bus, self.timeout_s, self.hand = bus, timeout_s, hand
+        self._ids = ids if ids is not None else itertools.count(1)
         self._lock = threading.Lock()
         self._pending: dict[int, tuple[threading.Event, list[str | None]]] = {}
 
     def say(self, msg: str) -> None:
-        self.bus.publish("msg", text=msg)
+        self.bus.publish("msg", text=msg, hand=self.hand)
 
     def ask(self, prompt: str) -> str:
         """Blocks until answer() or abort(). Raises EOFError when aborted or after the timeout (nothing is assumed)."""
@@ -26,11 +29,11 @@ class WebPrompter:
         with self._lock:
             self._pending[qid] = (done, box)
         topic = "calibration" if prompt == t("cal_ask") else ""  # the page explains this question in its own words
-        self.bus.publish("ask", qid=qid, text=prompt.strip(), choices=["yes", "no"], topic=topic)
+        self.bus.publish("ask", qid=qid, text=prompt.strip(), choices=["yes", "no"], topic=topic, hand=self.hand)
         done.wait(self.timeout_s)
         with self._lock:
             self._pending.pop(qid, None)
-        self.bus.publish("ask_done", qid=qid)
+        self.bus.publish("ask_done", qid=qid, hand=self.hand)
         if box[0] is None:
             raise EOFError
         return box[0]
