@@ -37,10 +37,12 @@ the instrument's resolution and whether it caught short peaks are not recorded):
 |---|---|
 | Powered, idle | 0.03 A |
 | Idle, connected (probe done, GUI open) | 0.04 A |
-| Closing (preflight auto zero) | 0.5 A |
-| Opening (after the preflight passed) | 0.5 A |
+| Closing (preflight auto zero), no load | 0.05 A |
+| Opening (after the preflight passed), no load | 0.05 A |
 
-Not measured: a finger blocked by an object (the largest value is expected there), and short peaks at the start of a move. Do not size a
+The author first reported 0.5 A for closing and opening, then corrected both to 0.05 A the same day (the 0.05 A figures are the ones kept here).
+The author also says that with no load the current is almost nothing: it only rises when the hand grips something and torque is applied.
+Not measured: a finger blocked by an object (that is the case that sets the supply size), and short peaks at the start of a move. Do not size a
 supply from these figures alone.
 
 Still **not documented**: which of the two signal pins is A and which is B.
