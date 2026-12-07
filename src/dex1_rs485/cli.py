@@ -40,7 +40,10 @@ def make_transport(cfg: Config):
     if cfg.transport.kind == "espprog":
         from .espprog import EspProgTransport
         return EspProgTransport(cfg.transport)
-    raise ValueError(f"unknown transport {cfg.transport.kind!r} (espprog or mock)")
+    if cfg.transport.kind == "box":
+        from .box import BoxTransport
+        return BoxTransport(cfg.transport, cfg.hand.motor_id)
+    raise ValueError(f"unknown transport {cfg.transport.kind!r} (espprog, box or mock)")
 
 
 def open_controller(cfg: Config, log_prefix: str | None, say=print) -> Controller:
@@ -148,8 +151,9 @@ def add_common(p: argparse.ArgumentParser, hidden: bool) -> None:
     overwrite a value given before it."""
     d = {"default": argparse.SUPPRESS} if hidden else {}
     p.add_argument("--config", type=Path, help="TOML settings (see examples/dex1.toml)", **d)
-    p.add_argument("--transport", choices=["espprog", "mock"], help="override [transport] kind; mock needs no hardware", **d)
+    p.add_argument("--transport", choices=["espprog", "box", "mock"], help="override [transport] kind: espprog = ESP-Prog + MAX3485, box = Unitree's expansion box, mock needs no hardware", **d)
     p.add_argument("--id", type=int, help="motor id (default 7 = right hand in the vendor setup)", **d)
+    p.add_argument("--box-port", help="box: serial port of the channel, e.g. /dev/cu.usbmodem31601 (default: find the one that answers)", **d)
     p.add_argument("--port-b", help="ESP-Prog channel B device, e.g. /dev/ttyUSB1 (default: find it)", **d)
     p.add_argument("--log-dir", help="where JSONL logs go", **d)
     p.add_argument("--lang", choices=["auto", "en", "ja"],
@@ -208,6 +212,8 @@ def main(argv: list[str] | None = None) -> None:
             cfg = replace(cfg, transport=replace(cfg.transport, kind=args.transport))
         if args.id is not None:
             cfg = replace(cfg, hand=replace(cfg.hand, motor_id=args.id))
+        if args.box_port:
+            cfg = replace(cfg, transport=replace(cfg.transport, port=args.box_port))
         if args.port_b:
             cfg = replace(cfg, transport=replace(cfg.transport, port_b=args.port_b))
         if args.log_dir:

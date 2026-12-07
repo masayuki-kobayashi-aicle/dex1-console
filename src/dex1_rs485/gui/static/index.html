@@ -106,7 +106,7 @@ select option { color: #1c2230; }
 #log.hide-steps .step { display: none; }
 #log.f-msgs .dim { display: none; }
 #log.f-bad .ln:not(.warn):not(.error) { display: none; }
-@media (max-width: 560px) { #log .ln { grid-template-columns: 1fr; } #log .tag { display: none; } }
+@media (max-width: 560px) { #log .ln, body.multi #log .ln { grid-template-columns: 1fr; } #log .tag, #log .hc { display: none; } }
 dialog { border: 1px solid var(--line); border-radius: 16px; padding: 22px; max-width: 460px; background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 dialog::backdrop { background: rgba(8,12,24,.55); }
 dialog h3 { margin: 0 0 8px; font-size: 16px; }
@@ -117,6 +117,46 @@ dialog ul { margin: 0 0 18px; padding-left: 18px; font-size: 13px; color: var(--
 .steps li { margin: 3px 0; }
 .steps b { color: var(--ink); font-weight: 600; }
 dialog .row { justify-content: flex-end; }
+body:not(.multi) .multi-only, body.multi .single-only { display: none !important; }
+.targets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.targets .seg button { min-height: 40px; padding: 6px 20px; font-size: 14px; }
+.hint { font-size: 13px; color: var(--muted); }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; }
+.hcard { flex: 1 1 340px; min-width: 280px; text-align: left; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; font-weight: 400; box-shadow: var(--shadow); }
+.hcard.sel { border: 2px solid var(--accent); padding: 13px 15px; }
+.hcard.bad { border-color: var(--err); }
+.hhead { display: flex; align-items: center; gap: 10px; }
+.chip { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; border: 2px solid var(--accent); }
+.chip.n1 { background: var(--accent); color: var(--accent-ink); } .chip.n2 { background: var(--card); color: var(--accent); }
+.hname { display: flex; flex-direction: column; min-width: 0; }
+.hname strong { font-size: 16px; } .hname small { color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.hhead .pill { margin-left: auto; }
+.hcard .gauge { margin: 0; } .hcard .stats { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px 10px; } .hcard .stat strong { font-size: 17px; }
+.alert { border: 1px solid var(--err); color: var(--err); border-radius: 12px; padding: 10px 14px; font-weight: 600; white-space: pre-line; background: var(--card); }
+.portrows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.portrow { display: flex; align-items: center; gap: 8px; }
+.portrow select { flex: 1; min-width: 220px; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 40px; }
+.portrow select option { color: #1c2230; }
+body.multi .live { grid-template-areas: "s"; grid-template-columns: auto; } body.multi .band { align-items: flex-start; }
+body.multi #log .ln { grid-template-columns: 92px 26px 84px 1fr; }
+#log .hc.chip { width: 20px; height: 20px; flex: none; font-size: 11px; margin-top: 1px; }
+#log .hc.n1 { background: #8da0ff; color: #101521; border-color: #8da0ff; } #log .hc.n2 { background: #101521; color: #8da0ff; border-color: #8da0ff; }
+#log[data-only="hand1"] [data-hand]:not([data-hand="hand1"]), #log[data-only="hand2"] [data-hand]:not([data-hand="hand2"]) { display: none; }
+#askHand { margin-bottom: 12px; }
+.guide { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); }
+.stepper { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.stepper li { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; }
+.stepper li + li::before { content: ""; width: 28px; height: 2px; background: var(--line); margin-right: 2px; }
+.num { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 2px solid var(--line); margin-right: 6px; color: var(--muted); background: var(--card); }
+.stepper .num { margin-right: 0; }
+.stepper li.done { color: var(--ok); } .stepper li.done .num { background: var(--ok); border-color: var(--ok); color: var(--card); }
+.stepper li.now { color: var(--ink); } .stepper li.now .num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.card h2 .num, .stephead .num { text-transform: none; letter-spacing: 0; }
+.card h2 .num { vertical-align: middle; }
+.next { font-size: 15px; font-weight: 600; } .next.warn { color: var(--warn); } .next.err { color: var(--err); }
+.lock { font-size: 13px; color: var(--muted); margin-top: 8px; } .lock:empty { display: none; }
+.stephead { display: flex; align-items: center; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.stephead .num { margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -126,17 +166,33 @@ dialog .row { justify-content: flex-end; }
   <div class="seg" role="group" aria-label="Language"><button id="lang-en" data-lang="en">EN</button><button id="lang-ja" data-lang="ja">日本語</button></div>
 </header>
 <main>
+  <div class="alert" id="errBanner" role="alert" hidden></div>
+  <section class="guide" aria-label="steps">
+    <ol class="stepper" id="stepper">
+      <li id="st1"><span class="num">1</span><span data-i="stConnect"></span></li>
+      <li id="st2"><span class="num">2</span><span data-i="stSetup"></span></li>
+      <li id="st3"><span class="num">3</span><span data-i="stMove"></span></li>
+    </ol>
+    <div class="next" id="nextLine" aria-live="polite"></div>
+  </section>
+  <section class="targets multi-only"><span class="hint" id="targetLabel"></span><div class="seg" id="targetSeg" role="group"></div><span class="hint" id="targetHint"></span></section>
+  <section class="cards multi-only" id="cards"></section>
   <section class="band">
     <div class="conn">
+      <div class="stephead"><span class="num">1</span><span data-i="stConnect"></span></div>
+      <div class="portrows multi-only" id="portRows"></div>
       <div class="row">
         <label><span data-i="motorId"></span><input type="number" id="motorId" min="0" max="15" step="1" value="7"></label>
         <button class="primary" id="connect" data-i="connect"></button>
         <button id="disconnect" data-i="disconnect"></button>
+        <button id="refreshPorts" class="multi-only" data-i="refresh"></button>
       </div>
+      <div class="meta multi-only" data-i="portHint"></div>
+      <div class="lock" id="connectLock"></div>
     </div>
     <div class="live">
-      <div class="gauge"><b id="marker"></b></div>
-      <div class="stats">
+      <div class="gauge single-only"><b id="marker"></b></div>
+      <div class="stats single-only">
         <div class="stat"><span data-i="position"></span><strong id="vQ">–</strong></div>
         <div class="stat"><span data-i="temp"></span><strong id="vT">–</strong></div>
         <div class="stat"><span data-i="volts"></span><strong id="vV">–</strong></div>
@@ -149,7 +205,7 @@ dialog .row { justify-content: flex-end; }
   <div class="work">
   <div class="col">
     <section class="card">
-      <h2 data-i="setup"></h2>
+      <h2><span class="num">2</span><span data-i="setup"></span></h2>
       <div class="row">
         <button id="preflight" data-i="runPreflight"></button>
         <span class="badge" id="pfBadge"></span>
@@ -168,9 +224,10 @@ dialog .row { justify-content: flex-end; }
       </div>
       <div class="meta" data-i="zeroHint"></div>
       <div class="meta" id="meta"></div>
+      <div class="lock" id="setupLock"></div>
     </section>
     <section class="card">
-      <h2 data-i="controls"></h2>
+      <h2><span class="num">3</span><span data-i="controls"></span></h2>
       <div class="row">
         <button class="big primary" id="open" data-i="open"></button>
         <button class="big" id="close" data-i="close"></button>
@@ -196,12 +253,14 @@ dialog .row { justify-content: flex-end; }
         <label><input type="checkbox" id="onRelease"><span data-i="onRelease"></span></label>
       </div>
       <div class="meta" data-i="stopHint"></div>
+      <div class="lock" id="moveLock"></div>
     </section>
   </div>
   <section class="card logcard">
     <div class="logbar">
       <h2 data-i="log"></h2>
       <span class="logcount grow" id="logCount"></span>
+      <select id="handFilter" class="multi-only" aria-label="hand"></select>
       <select id="filter" aria-label="filter"><option value="all" data-i="fAll"></option><option value="msgs" data-i="fMsgs"></option><option value="bad" data-i="fBad"></option></select>
       <label><input type="checkbox" id="showSteps"><span data-i="steps"></span></label>
       <label><input type="checkbox" id="follow" checked><span data-i="follow"></span></label>
@@ -213,14 +272,14 @@ dialog .row { justify-content: flex-end; }
   </section>
   </div>
 </main>
-<dialog id="ask"><h3 id="askTitle"></h3><p class="why" id="askWhy"></p><p id="askText"></p><ul id="askHints"></ul><div class="row" id="askButtons"></div></dialog>
+<dialog id="ask"><div class="hhead" id="askHand" hidden></div><h3 id="askTitle"></h3><p class="why" id="askWhy"></p><p id="askText"></p><ul id="askHints"></ul><div class="row" id="askButtons"></div></dialog>
 <script>
 "use strict";
 const TOKEN = "__TOKEN__", MAX_LINES = 3000;
 const DICT = {
   en: { subtitle: "RS485 gripper", setup: "Setup", pfSteps: "What the five steps do", connect: "Connect", disconnect: "Disconnect",
     runPreflight: "Run preflight", pfHint: "Must pass before the hand moves. Five steps, in order; it stops at the first one that fails. The hand moves in steps 4 and 5.",
-    pf1: "<b>Environment</b>: the ESP-Prog is found and no other hand program is running (nothing moves).",
+    pf1: "<b>Environment</b>: the adapter (ESP-Prog or the expansion box) is found and no other hand program is running (nothing moves).",
     pf2: "<b>Link</b>: asks the hand for its state ten times and checks that it answers (nothing moves).",
     pf3: "<b>State</b>: motor id, error code, temperature and voltage are in range (nothing moves).",
     pf4: "<b>Calibration</b>: the hand closes <b>by itself</b>, slowly, until the finger stops. That point becomes 0 rad (this session only; nothing is written to the hand). Then you check by eye that it is fully closed.",
@@ -242,10 +301,27 @@ const DICT = {
     zeroNone: "zero: factory", zeroSet: "zero offset", torque: "Torque (raw)", save: "Save", fAll: "All", fMsgs: "Messages", fBad: "Problems",
     saved: "Saved: ", copied: "Copied", lines: "lines", strengthHint: "Strength is a position gain, not a calibrated torque.",
     job_connect: "connect", job_disconnect: "disconnect", job_status: "status", job_preflight: "preflight", job_zero: "auto zero",
-    job_open: "open", job_close: "close", job_go: "go", job_brake: "brake" },
+    job_open: "open", job_close: "close", job_go: "go", job_brake: "brake",
+    stConnect: "Connect", stSetup: "Setup", stMove: "Move", theHand: "the hand",
+    nextPort: "Next: choose a port for {t}, then press Connect.", nextConnect: "Next: press {b}.",
+    nextPf: "Next: run the preflight ({t}). The hand moves by itself in steps 4 and 5: keep the fingers clear, and answer the question by looking at the hand.",
+    nextPfFailed: "The preflight failed ({t}). Read the log, fix the cause, and run it again.",
+    nextReady: "Ready. Open, close or move {t}. STOP (or Esc) brakes.", nextBusy: "Working: {job}. Wait for it to end, or press STOP.",
+    lockBusy: "Locked while {job} runs. Wait for it to end, or press STOP.", lockConnect: "Locked: connect {t} first (step 1).",
+    lockPf: "Locked: the hand moves only after the preflight passes (step 2). Not passed: {t}.", lockNoPort: "Choose a port for {t} first.",
+    lockConnected: "Already connected: {t}.", lockNone: "Nothing is connected to disconnect.",
+    refresh: "Refresh ports", operate: "Operate", tHand: "Hand {n}", tBoth: "Both", fHands: "All hands", stopAll: "STOP BOTH (brake)",
+    portHint: "Both hands answer as motor ID 7, so the port is the only way to tell them apart. Hand 1 and Hand 2 are numbered in the order the ports were found; the calibration question tells you which hand is which.",
+    hintOne: "Setup and Move act on {t} only.",
+    hintBoth: "A move starts only when both hands are connected and have passed the preflight. Connect, preflight and the other setup steps run one hand after the other; Stop brakes both.",
+    connectT: "Connect {t}", disconnectT: "Disconnect {t}", portFor: "Port for {t}", pickPort: "(choose a port)", noPorts: "(no port found)", heldBy: "in use by {t}",
+    errBanner: "Motor error (MError 0x{code})", err8: "0x8: unplug the box's AC adapter, wait 5 seconds, then plug it in again.",
+    errOther: "The meaning of this code is not known here. Stop, and see the log.",
+    askSwapHint: "No, the other hand closed: the ports are swapped. The zero is not kept and the preflight fails; pick the other port for this hand.",
+    askSwap: "No, the other hand closed", swapNote: "{who}: the other hand closed (the ports may be swapped)." },
   ja: { subtitle: "RS485 グリッパー", setup: "セットアップ", pfSteps: "5 段階の内容", connect: "接続", disconnect: "切断",
     runPreflight: "プリフライトを実行", pfHint: "合格するまでハンドは動かせない。5 段階を順に行い、不合格の段階で止まる。ハンドが動くのは 4 と 5。",
-    pf1: "<b>環境</b>: ESP-Prog が見え、ほかのハンド用プログラムが動いていない（動かない）。",
+    pf1: "<b>環境</b>: アダプタ（ESP-Prog か拡張箱）が見え、ほかのハンド用プログラムが動いていない（動かない）。",
     pf2: "<b>接続</b>: ハンドに状態を 10 回問い合わせ、返信が来るか確認する（動かない）。",
     pf3: "<b>状態</b>: モーター ID、エラーコード、温度、電圧が範囲内か確認する（動かない）。",
     pf4: "<b>校正</b>: ハンドが<b>自分で</b>ゆっくり閉じ、指が止まるまで続ける。止まった所を 0 rad とする（このセッションだけ。ハンドには書かない）。そのあと、閉じ切っているか目視で確認する。",
@@ -267,13 +343,28 @@ const DICT = {
     zeroNone: "ゼロ: 工場値", zeroSet: "ゼロ補正", torque: "トルク（生値）", save: "保存", fAll: "すべて", fMsgs: "メッセージ", fBad: "問題だけ",
     saved: "保存した: ", copied: "コピーした", lines: "行", strengthHint: "強さは位置ゲインで、校正したトルクではない。",
     job_connect: "接続", job_disconnect: "切断", job_status: "状態", job_preflight: "プリフライト", job_zero: "自動ゼロ合わせ",
-    job_open: "開く", job_close: "閉じる", job_go: "移動", job_brake: "ブレーキ" },
+    job_open: "開く", job_close: "閉じる", job_go: "移動", job_brake: "ブレーキ",
+    stConnect: "接続", stSetup: "セットアップ", stMove: "動かす", theHand: "ハンド",
+    nextPort: "次: {t}のポートを選び、接続を押す。", nextConnect: "次: 「{b}」を押す。",
+    nextPf: "次: プリフライトを実行する（{t}）。4 と 5 の段階で、ハンドが自分で動く。指の周りを空け、ハンドを見て質問に答える。",
+    nextPfFailed: "プリフライトは不合格（{t}）。ログを読んで原因を直し、もう一度実行する。",
+    nextReady: "準備ができた。{t}を開く・閉じる・移動できる。停止（Esc）でブレーキ。", nextBusy: "実行中: {job}。終わるまで待つ。止めるなら停止を押す。",
+    lockBusy: "「{job}」の実行中は押せない。終わるまで待つか、停止を押す。", lockConnect: "押せない: 先に{t}を接続する（手順 1）。",
+    lockPf: "押せない: プリフライトに合格するまでハンドは動かせない（手順 2）。未合格: {t}。", lockNoPort: "先に{t}のポートを選ぶ。",
+    lockConnected: "接続済み: {t}。", lockNone: "切断するものが接続されていない。",
+    refresh: "ポートを更新", operate: "操作する", tHand: "ハンド{n}", tBoth: "両手", fHands: "すべてのハンド", stopAll: "両手を停止（BRAKE）",
+    portHint: "2 つのハンドはどちらもモーター ID 7 で答えるので、見分ける手がかりはポートだけ。ハンド 1・2 は、ポートが見つかった順の番号。どちらがどのハンドかは、校正の質問で分かる。",
+    hintOne: "セットアップと動かす操作は{t}だけに効く。",
+    hintBoth: "動かす操作は、両手が接続済みでプリフライトに合格しているときだけ始まる。接続・プリフライトなどは 1 つずつ順に行う。停止は両手をブレーキする。",
+    connectT: "{t}を接続", disconnectT: "{t}を切断", portFor: "{t}のポート", pickPort: "（ポートを選ぶ）", noPorts: "（ポートが見つからない）", heldBy: "{t}が使用中",
+    errBanner: "モーターエラー（MError 0x{code}）", err8: "0x8: 箱の AC アダプタを抜き、5 秒待ってから挿し直す。",
+    errOther: "このコードの意味は、ここでは分からない。停止して、ログを見る。",
+    askSwapHint: "いいえ（もう一方が閉じた）: ポートが入れ替わっている。ゼロは採用せず、プリフライトは不合格になる。このハンドには、もう一方のポートを選ぶ。",
+    askSwap: "いいえ、もう一方が閉じた", swapNote: "{who}: もう一方のハンドが閉じた（ポートが入れ替わっているかもしれない）。" },
 };
 let LANG = "__LANG__" === "ja" ? "ja" : "en", I18N = DICT[LANG];
 const $ = (id) => document.getElementById(id);
 const logEl = $("log");
-let state = { connected: false, busy: null, preflight_ok: null, limits: { position_min_rad: -0.2, open_limit_rad: 5.2 } };
-let lastId = 0, pending = false, idInit = false, lastPf;
 
 function applyLang(lang) {
   LANG = lang === "ja" ? "ja" : "en";
@@ -291,10 +382,20 @@ function applyLang(lang) {
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
 }
 applyLang(LANG);
-
+const EMPTY = { connected: false, busy: null, preflight_ok: null, limits: { position_min_rad: -0.2, open_limit_rad: 5.2 } };
+const states = {}, telem = {}, prevBusy = {}, chosen = {}, refs = {}, asks = new Map();
+let HANDS = [], multi = false, target = "hand1", groupBusy = null, portList = [], portSig = "", lastId = 0, pending = false, idInit = false, lastPf;
 const SAVE_MAX = 20000, saved = [];
-let prevBusy = null;
+const MERROR_HINT = { 8: "err8" };  // only the meaning of 0x8 is known; no other code is explained here
 const pad = (n, w = 2) => String(n).padStart(w, "0");
+const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
+const mk = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+const handNum = (h) => { const m = /^hand(\d+)$/.exec(h || ""); return m ? Number(m[1]) : 0; };
+const handName = (h) => handNum(h) ? fmt(I18N.tHand, { n: handNum(h) }) : "";
+const targetName = (v) => v === "both" ? I18N.tBoth : handName(v);
+const chipFor = (h, cls = "chip") => mk("span", `${cls} n${handNum(h) === 1 ? 1 : 2}`, String(handNum(h)));
+const stateOf = (h) => states[h] || EMPTY;
+const targetNames = () => !multi ? ["hand"] : target === "both" ? HANDS : [target];
 function clock(at) {
   const d = at ? new Date(at * 1000) : new Date();
   return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${pad(d.getMilliseconds(), 3)}`;
@@ -309,22 +410,22 @@ function push(el, plain) {
   if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; updateCount(); if ($("follow").checked) logEl.scrollTop = logEl.scrollHeight; }); }
 }
 
-function cell(cls, text) { const el = document.createElement("span"); el.className = cls; el.textContent = text; return el; }
-
-function line(text, cls, at, tag) {
-  const div = document.createElement("div");
-  div.className = "ln " + (cls || "");
+function line(text, cls, at, tag, hand) {
+  const div = mk("div", "ln " + (cls || ""));
   const label = tag || (cls === "ok" ? "ok" : cls === "warn" ? "warn" : cls === "error" ? "error" : "info");
-  const stamp = clock(at);
-  div.append(cell("ts", stamp), cell("tag", label), cell("tx", text));
-  push(div, `${stamp}  ${label.toUpperCase().padEnd(5)}  ${text.replace(/\n/g, "\n" + " ".repeat(21))}`);
+  const stamp = clock(at), who = multi ? handName(hand) : "";
+  if (multi && hand) div.dataset.hand = hand;
+  div.append(mk("span", "ts", stamp));
+  if (multi) div.append(handNum(hand) ? chipFor(hand, "hc chip") : mk("span", "hc"));
+  div.append(mk("span", "tag", label), mk("span", "tx", text));
+  push(div, `${stamp}  ${who ? who.padEnd(7) + "  " : ""}${label.toUpperCase().padEnd(5)}  ${text.replace(/\n/g, "\n" + " ".repeat(21))}`);
 }
 
-function jobHeader(name, at) {
-  const div = document.createElement("div");
-  const text = `${I18N["job_" + name] || name}  ·  ${clock(at)}`;
-  div.className = "job";
-  div.textContent = text;
+function jobHeader(name, at, hand) {
+  const who = multi ? handName(hand) : "";
+  const text = `${who ? who + "  ·  " : ""}${I18N["job_" + name] || name}  ·  ${clock(at)}`;
+  const div = mk("div", "job", text);
+  if (multi && hand) div.dataset.hand = hand;
   push(div, `\n=== ${text} ===`);
 }
 
@@ -341,97 +442,299 @@ function msgClass(e) {
   return e.level && e.level !== "info" ? e.level : "";
 }
 
-function showTelemetry(t) {
-  if (!t || t.q === undefined) return;
-  const lim = state.limits, span = lim.open_limit_rad - lim.position_min_rad;
-  $("marker").style.left = `calc(${Math.min(1, Math.max(0, (t.q - lim.position_min_rad) / span)) * 100}% - 2px)`;
-  $("vQ").textContent = t.q.toFixed(3);
-  $("vT").textContent = `${t.temp_case} / ${t.temp_coil}`;
-  $("vV").textContent = t.volts.toFixed(1);
-  $("vTq").textContent = t.torque === undefined ? "–" : String(t.torque);
-  $("vE").textContent = "0x" + t.merror.toString(16);
-  $("vE").className = t.merror ? "err" : "";
+// --- the motor error (MError): chip on each card, red badge, and one banner naming the hand -----------------------
+function updateBanner() {
+  const out = [];
+  for (const h of HANDS) {
+    const s = states[h], t = telem[h];
+    if (!s || !s.connected || !t || !t.merror) continue;
+    const who = multi ? handName(h) + ": " : "";
+    out.push(`${who}${fmt(I18N.errBanner, { code: t.merror.toString(16) })}\n${I18N[MERROR_HINT[t.merror] || "errOther"]}`);
+  }
+  $("errBanner").hidden = !out.length;
+  $("errBanner").textContent = out.join("\n\n");
 }
 
+function showTelemetry(t, h) {
+  if (!t || t.q === undefined) return;
+  telem[h] = t;
+  if (multi) updateCard(h);
+  else {
+    const lim = stateOf(h).limits, span = lim.open_limit_rad - lim.position_min_rad;
+    $("marker").style.left = `calc(${Math.min(1, Math.max(0, (t.q - lim.position_min_rad) / span)) * 100}% - 2px)`;
+    $("vQ").textContent = t.q.toFixed(3);
+    $("vT").textContent = `${t.temp_case} / ${t.temp_coil}`;
+    $("vV").textContent = t.volts.toFixed(1);
+    $("vTq").textContent = t.torque === undefined ? "–" : String(t.torque);
+    $("vE").textContent = "0x" + t.merror.toString(16);
+    $("vE").className = t.merror ? "err" : "";
+  }
+  updateBanner();
+}
+
+// --- hand cards, target selector, port rows (two-hand mode only) --------------------------------------------------
+function stat(label) { const d = mk("div", "stat"); const v = mk("strong", "", "–"); d.append(mk("span", "", label), v); return [d, v]; }
+
+function buildCards() {
+  const box = $("cards"); box.replaceChildren();
+  for (const h of HANDS) {
+    const card = mk("div", "card hcard"), r = refs[h] = { card };
+    const head = mk("div", "hhead"), name = mk("div", "hname");
+    r.title = mk("strong"); r.port = mk("small");
+    name.append(r.title, r.port);
+    r.pill = mk("div", "pill"); r.pill.append(mk("i"), r.pillText = mk("span"));
+    head.append(chipFor(h), name, r.pill);
+    const gauge = mk("div", "gauge"); gauge.append(r.marker = mk("b"));
+    const stats = mk("div", "stats"), items = [["q", "position"], ["t", "temp"], ["v", "volts"], ["e", "MError"]];
+    r.labels = {};
+    for (const [key, lab] of items) { const [d, v] = stat(""); r[key] = v; r.labels[key] = [d.firstChild, lab]; stats.append(d); }
+    const foot = mk("div", "row");
+    foot.append(r.pf = mk("span", "badge"), r.err = mk("span", "badge err"));
+    card.append(head, gauge, stats, foot);
+    card.onclick = () => { target = h; render(); };
+    box.append(card);
+  }
+}
+
+function updateCard(h) {
+  const r = refs[h]; if (!r) return;
+  const s = stateOf(h), t = s.connected ? telem[h] : null;
+  r.title.textContent = handName(h);
+  r.port.textContent = s.port || "";
+  r.pill.className = "pill " + (s.busy ? "busy" : s.connected ? "on" : "");
+  r.pillText.textContent = s.busy ? I18N.busy + (I18N["job_" + s.busy] || s.busy) : s.connected ? I18N.connected : I18N.disconnected;
+  for (const [span, lab] of Object.values(r.labels)) span.textContent = I18N[lab] || lab;
+  const lim = s.limits, span = lim.open_limit_rad - lim.position_min_rad;
+  r.marker.style.left = t ? `calc(${Math.min(1, Math.max(0, (t.q - lim.position_min_rad) / span)) * 100}% - 2px)` : "0";
+  r.q.textContent = t ? t.q.toFixed(3) : "–";
+  r.t.textContent = t ? `${t.temp_case} / ${t.temp_coil}` : "–";
+  r.v.textContent = t ? t.volts.toFixed(1) : "–";
+  r.e.textContent = t ? "0x" + t.merror.toString(16) : "–";
+  r.e.className = t && t.merror ? "err" : "";
+  r.pf.textContent = pfText(s);
+  r.pf.className = "badge " + pfClass(s);
+  r.err.hidden = !(t && t.merror);
+  r.err.textContent = t && t.merror ? `MError 0x${t.merror.toString(16)}` : "";
+  r.card.classList.toggle("sel", target === "both" || target === h);
+  r.card.classList.toggle("bad", !!(t && t.merror));
+}
+
+function buildTargets() {
+  const seg = $("targetSeg"); seg.replaceChildren();
+  for (const v of [...HANDS, "both"]) {
+    const b = mk("button"); b.dataset.target = v; b.onclick = () => { target = v; render(); };
+    seg.append(b);
+  }
+  const f = $("handFilter"); f.replaceChildren();
+  for (const v of ["all", ...HANDS]) { const o = mk("option"); o.value = v; f.append(o); }
+}
+
+function labelTargets() {
+  $("targetLabel").textContent = I18N.operate;
+  for (const b of $("targetSeg").children) { b.textContent = targetName(b.dataset.target); b.setAttribute("aria-pressed", String(b.dataset.target === target)); }
+  $("targetHint").textContent = target === "both" ? I18N.hintBoth : fmt(I18N.hintOne, { t: targetName(target) });
+  for (const o of $("handFilter").children) o.textContent = o.value === "all" ? I18N.fHands : handName(o.value);
+}
+
+function heldBy(port, except) { return HANDS.find((h) => h !== except && stateOf(h).connected && stateOf(h).port === port); }
+
+function buildPortRows(names) {
+  const sig = JSON.stringify([LANG, names, portList, names.map((n) => [chosen[n], stateOf(n).connected, stateOf(n).port, !!stateOf(n).busy]), groupBusy]);
+  if (sig === portSig) return;
+  portSig = sig;
+  const box = $("portRows"); box.replaceChildren();
+  for (const n of names) {
+    const s = stateOf(n), row = mk("div", "portrow"), sel = mk("select");
+    sel.setAttribute("aria-label", fmt(I18N.portFor, { t: handName(n) }));
+    const first = mk("option", "", portList.length ? I18N.pickPort : I18N.noPorts); first.value = ""; sel.append(first);
+    for (const p of portList) {
+      const other = heldBy(p, n), o = mk("option", "", other ? `${p}  (${fmt(I18N.heldBy, { t: handName(other) })})` : p);
+      o.value = p; o.disabled = !!other; sel.append(o);
+    }
+    sel.value = s.connected ? s.port || "" : chosen[n] || "";
+    sel.disabled = s.connected || !!s.busy || !!groupBusy;
+    sel.onchange = () => { chosen[n] = sel.value; render(); };
+    row.append(chipFor(n), sel);
+    box.append(row);
+  }
+}
+
+function suggestPorts() {
+  for (const h of HANDS) if (chosen[h] && !portList.includes(chosen[h])) delete chosen[h];
+  for (const h of HANDS) {
+    if (chosen[h] || stateOf(h).connected) continue;
+    const free = portList.find((p) => !heldBy(p, h) && !Object.values(chosen).includes(p));
+    if (free) chosen[h] = free;  // a suggestion only: nothing tells which port is which hand; the calibration question does
+  }
+}
+
+async function refreshPorts() {
+  if (!multi) return;
+  const data = await call("ports");
+  if (!data) return;
+  portList = data.ports || [];
+  suggestPorts(); render();
+}
+
+// --- what to do next, and why a button is locked ----------------------------------------------------------------
+const nameList = (names, pick) => names.filter((n, i) => pick(i)).map((n) => (multi ? handName(n) : "")).filter(Boolean).join(", ");
+function guide(names, ss, idle, portsOk, busyName) {
+  const label = multi ? targetName(target).toLowerCase() : "";  // "both" in the middle of a sentence
+  const who = label || I18N.theHand;
+  const conn = ss.every((x) => x.connected), pf = ss.every(pfPassed), failed = ss.some((x) => x.preflight_ok === false);
+  const missing = nameList(names, (i) => !ss[i].connected) || who, noPf = nameList(names, (i) => !pfPassed(ss[i])) || who;
+  const job = busyName ? I18N["job_" + busyName] || busyName : "";
+  const noPort = nameList(names, (i) => !ss[i].connected && !chosen[names[i]]) || who;
+  const nowAt = conn && pf ? 2 : conn ? 1 : 0;  // the step to do now; the ones before it are done
+  ["st1", "st2", "st3"].forEach((id, i) => { $(id).className = i < nowAt ? "done" : i === nowAt ? "now" : ""; });
+  let next, cls = "";
+  if (busyName) next = fmt(I18N.nextBusy, { job });
+  else if (!conn) next = !portsOk ? fmt(I18N.nextPort, { t: noPort }) : fmt(I18N.nextConnect, { b: $("connect").textContent });
+  else if (!pf) { next = fmt(failed ? I18N.nextPfFailed : I18N.nextPf, { t: noPf }); cls = failed ? "err" : ""; }
+  else next = fmt(I18N.nextReady, { t: who });
+  $("nextLine").textContent = next; $("nextLine").className = "next " + cls;
+  const lock = (id, text) => { $(id).textContent = text; };
+  const busyText = fmt(I18N.lockBusy, { job });
+  lock("connectLock", busyName ? busyText : conn ? fmt(I18N.lockConnected, { t: who }) : !portsOk ? fmt(I18N.lockNoPort, { t: noPort }) : "");
+  lock("setupLock", busyName ? busyText : !conn ? fmt(I18N.lockConnect, { t: missing }) : "");
+  lock("moveLock", busyName ? busyText : !conn ? fmt(I18N.lockConnect, { t: missing }) : !pf ? fmt(I18N.lockPf, { t: noPf }) : "");
+}
+
+// --- render -----------------------------------------------------------------------------------------------------
+function pfText(s) { return s.skip_preflight ? I18N.skipped : s.preflight_ok === true ? I18N.pfOk : s.preflight_ok === false ? I18N.pfNg : I18N.pfNone; }
+function pfClass(s) { return s.preflight_ok === true ? "ok" : s.preflight_ok === false ? "err" : ""; }
+const pfPassed = (s) => s.preflight_ok === true || !!s.skip_preflight;
+
 function render() {
-  const s = state, idle = !s.busy, pfPassed = s.preflight_ok === true || s.skip_preflight;
-  const pill = $("pill");
-  pill.className = "pill " + (s.busy ? "busy" : s.connected ? "on" : "");
-  $("pillText").textContent = s.busy ? I18N.busy + (I18N["job_" + s.busy] || s.busy) : s.connected ? I18N.connected : I18N.disconnected;
-  $("connect").disabled = s.connected || !idle;
-  $("disconnect").disabled = !s.connected || !idle;
-  $("preflight").disabled = !s.connected || !idle;
-  $("zero").disabled = !s.connected || !idle;
-  $("motorId").disabled = s.connected || !!s.busy;
-  for (const id of ["open", "close", "go"]) $(id).disabled = !s.connected || !idle || !pfPassed;
-  $("stop").disabled = !s.connected && idle;
+  const names = targetNames(), ss = names.map(stateOf), first = ss[0];
+  const busyNow = ss.find((s) => s.busy) || HANDS.map(stateOf).find((s) => s.busy);
+  const idle = !groupBusy && !HANDS.some((h) => stateOf(h).busy) && !(!multi && first.busy);
+  const all = (f) => ss.every(f), some = (f) => ss.some(f);
+  const portsOk = !multi || all((s, i) => s.connected || chosen[names[i]]);
+  const total = multi ? HANDS.length : 1, up = multi ? HANDS.filter((h) => stateOf(h).connected).length : (first.connected ? 1 : 0);
+  const pill = $("pill"), busyName = groupBusy || (busyNow && busyNow.busy);
+  pill.className = "pill " + (busyName ? "busy" : up ? "on" : "");
+  $("pillText").textContent = busyName ? I18N.busy + (I18N["job_" + busyName] || busyName) : up === total ? I18N.connected : up ? `${up}/${total} ${I18N.connected}` : I18N.disconnected;
+  $("connect").disabled = all((s) => s.connected) || !idle || !portsOk;
+  $("disconnect").disabled = !some((s) => s.connected) || !idle;
+  $("preflight").disabled = !all((s) => s.connected) || !idle;
+  $("zero").disabled = !all((s) => s.connected) || !idle;
+  $("motorId").disabled = all((s) => s.connected) || !idle;
+  for (const id of ["open", "close", "go"]) $(id).disabled = !all((s) => s.connected) || !idle || !all(pfPassed);
+  $("stop").disabled = !some((s) => s.connected) && !HANDS.some((h) => stateOf(h).connected) && idle;
+  if (multi) {
+    const t = targetName(target);
+    $("connect").textContent = fmt(I18N.connectT, { t });
+    $("disconnect").textContent = fmt(I18N.disconnectT, { t });
+    $("stop").textContent = I18N.stopAll;
+    labelTargets(); buildPortRows(names); HANDS.forEach(updateCard);
+  }
   const badge = $("pfBadge");
-  badge.textContent = s.skip_preflight ? I18N.skipped : s.preflight_ok === true ? I18N.pfOk : s.preflight_ok === false ? I18N.pfNg : I18N.pfNone;
-  badge.className = "badge " + (s.preflight_ok === true ? "ok" : s.preflight_ok === false ? "err" : "");
-  if (s.preflight_ok !== lastPf) { lastPf = s.preflight_ok; $("pfDetails").open = s.preflight_ok !== true; }  // fold the steps after a pass; the person can still open them
-  $("meta").textContent = `${I18N.transport}: ${s.transport || "–"}, id ${s.motor_id ?? "–"}` + (s.log_path ? `\n${I18N.log_}: ${s.log_path}` : "");
+  badge.textContent = multi && target === "both" ? HANDS.map((h) => `${handName(h)}: ${pfText(stateOf(h))}`).join(" · ") : pfText(first);
+  badge.className = "badge " + (all((s) => s.preflight_ok === true) ? "ok" : some((s) => s.preflight_ok === false) ? "err" : "");
+  if (first.preflight_ok !== lastPf) { lastPf = first.preflight_ok; $("pfDetails").open = first.preflight_ok !== true; }  // fold the steps after a pass; the person can still open them
+  $("meta").textContent = ss.map((s, i) => `${multi ? handName(names[i]) + ": " : ""}${I18N.transport}: ${s.transport || "–"}, id ${s.motor_id ?? "–"}${s.port ? ", " + s.port : ""}` + (s.log_path ? `\n${I18N.log_}: ${s.log_path}` : "")).join("\n");
   $("meta").style.whiteSpace = "pre-wrap";
-  const lim = s.limits;
+  const lim = first.limits;
   if (lim.position_min_rad !== undefined) for (const id of ["angleRange", "angle"]) { $(id).min = lim.position_min_rad; $(id).max = lim.open_limit_rad; }
   if (lim.min_strength_pct !== undefined) { $("strengthRange").min = lim.min_strength_pct; $("strengthRange").max = lim.max_strength_pct; }
-  $("zeroBadge").textContent = s.zero_rad ? `${I18N.zeroSet} ${s.zero_rad.toFixed(3)} rad` : I18N.zeroNone;
-  $("zeroBadge").className = "badge" + (s.zero_rad ? " ok" : "");
-  if (!idInit && s.motor_id !== undefined) { idInit = true; $("motorId").value = s.motor_id; }
-  if (s.connected && s.motor_id !== undefined) $("motorId").value = s.motor_id;
-  updateCount();
+  $("zeroBadge").textContent = ss.map((s, i) => (multi && target === "both" ? handName(names[i]) + ": " : "") + (s.zero_rad ? `${I18N.zeroSet} ${s.zero_rad.toFixed(3)} rad` : I18N.zeroNone)).join(" · ");
+  $("zeroBadge").className = "badge" + (all((s) => s.zero_rad) ? " ok" : "");
+  if (!idInit && first.motor_id !== undefined) { idInit = true; $("motorId").value = first.motor_id; }
+  if (all((s) => s.connected) && first.motor_id !== undefined) $("motorId").value = first.motor_id;
+  guide(names, ss, idle, portsOk, busyName);
+  updateCount(); updateBanner();
   if (lim.max_speed_rad_s !== undefined) $("speedRange").max = lim.max_speed_rad_s;
 }
 
-function showAsk(e) {
+// --- the question dialog: one at a time, in the order asked, each naming its hand and port ---------------------------
+function showAsk() {
+  const e = asks.values().next().value, dlg = $("ask");
+  if (!e) { if (dlg.open) dlg.close(); return; }
   const known = e.topic === "calibration";  // only the calibration look has an explanation; any other question shows just its text
+  const who = multi && e.hand;
+  const head = $("askHand"); head.hidden = !who; head.replaceChildren();
+  if (who) {
+    const name = mk("div", "hname"); name.append(mk("strong", "", handName(e.hand)), mk("small", "", stateOf(e.hand).port || ""));
+    head.append(chipFor(e.hand), name);
+  }
+  const hints = known ? [I18N.askYesHint, ...(who ? [I18N.askSwapHint] : []), I18N.askNoHint] : [];
   $("askTitle").textContent = known ? I18N.askTitle : "";
   $("askWhy").textContent = known ? I18N.askWhy : "";
-  $("askHints").replaceChildren(...(known ? [I18N.askYesHint, I18N.askNoHint] : []).map((x) => Object.assign(document.createElement("li"), { textContent: x })));
+  $("askHints").replaceChildren(...hints.map((x) => mk("li", "", x)));
   $("askTitle").hidden = $("askWhy").hidden = $("askHints").hidden = !known;
   $("askText").textContent = e.text.replace(/\s*\[Enter[^\]]*\]\s*$/, "");  // the "[Enter = yes, n = no]" hint is for the terminal; the dialog has buttons
   const box = $("askButtons");
   box.replaceChildren();
   for (const choice of e.choices) {
-    const b = document.createElement("button");
-    b.textContent = I18N[choice];
-    if (choice !== "no") b.className = "primary";
-    b.addEventListener("click", () => call("answer", { qid: e.qid, value: choice }));
+    const b = mk("button", choice !== "no" ? "primary" : "", I18N[choice]);
+    b.onclick = () => call("answer", { qid: e.qid, value: choice });
     box.append(b);
   }
-  $("ask").dataset.qid = e.qid;
-  if (!$("ask").open) $("ask").showModal();
+  if (known && who && e.choices.includes("no")) {  // the server only knows "no"; the page says why, so the log shows it
+    const b = mk("button", "", I18N.askSwap);
+    b.onclick = () => { line(fmt(I18N.swapNote, { who: handName(e.hand) }), "warn", undefined, undefined, e.hand); call("answer", { qid: e.qid, value: "no" }); };
+    box.append(b);
+  }
+  dlg.dataset.qid = e.qid;
+  if (!dlg.open) dlg.showModal();
+}
+
+function setHands(hands) {
+  if (JSON.stringify(hands) === JSON.stringify(HANDS)) return;
+  HANDS = hands; multi = hands.length > 1;
+  document.body.classList.toggle("multi", multi);
+  portSig = "";
+  if (multi) { target = HANDS[0]; buildCards(); buildTargets(); refreshPorts(); }
 }
 
 function handle(e) {
   if (e.id !== undefined) { if (e.id <= lastId) return; lastId = e.id; }
-  if (e.type === "state") {
+  if (e.type === "group") { setHands(e.hands); groupBusy = e.busy; render(); }
+  else if (e.type === "state") {
+    const h = e.hand || "hand", was = states[h];
     if (e.lang && e.lang !== LANG) applyLang(e.lang);  // another tab (or the server) switched the language
-    if (e.busy && e.busy !== prevBusy) jobHeader(e.busy, e.at);
-    prevBusy = e.busy;
-    state = e; render(); showTelemetry(e.telemetry);
+    if (e.busy && e.busy !== prevBusy[h]) jobHeader(e.busy, e.at, h);
+    prevBusy[h] = e.busy;
+    states[h] = e;
+    if (!e.connected) delete telem[h];
+    render(); showTelemetry(e.telemetry, h);
+    if (multi && was && was.connected !== e.connected) refreshPorts();
   }
-  else if (e.type === "msg") line(e.text, msgClass(e), e.at);
-  else if (e.type === "row") { line(rowText(e), e.kind === "step" ? "step dim" : "dim", e.at, e.ok ? e.kind : "no rx"); showTelemetry(e); }
-  else if (e.type === "ask") showAsk(e);
-  else if (e.type === "ask_done" && String(e.qid) === $("ask").dataset.qid && $("ask").open) $("ask").close();
+  else if (e.type === "msg") line(e.text, msgClass(e), e.at, undefined, e.hand);
+  else if (e.type === "row") { line(rowText(e), e.kind === "step" ? "step dim" : "dim", e.at, e.ok ? e.kind : "no rx", e.hand); showTelemetry(e, e.hand || "hand"); }
+  else if (e.type === "ask") { asks.set(e.qid, e); showAsk(); }
+  else if (e.type === "ask_done") { asks.delete(e.qid); showAsk(); }
 }
 
 async function call(action, body = {}) {
   try {
     const r = await fetch("/api/" + action, { method: "POST", headers: { "Content-Type": "application/json", "X-Dex1-Token": TOKEN }, body: JSON.stringify(body) });
-    if (!r.ok) line((await r.json()).error || r.statusText, "error");
-  } catch (err) { line(String(err), "error"); }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) { line(data.error || r.statusText, "error"); return null; }
+    return data;
+  } catch (err) { line(String(err), "error"); return null; }
 }
 
+const act = (action, body = {}) => call(action, multi ? { hand: target, ...body } : body);
 function numberOrNull(id) { const v = $(id).value.trim(); return v === "" ? null : Number(v); }
-$("connect").onclick = () => call("connect", { id: numberOrNull("motorId") });
-$("disconnect").onclick = () => call("disconnect");
-$("preflight").onclick = () => call("preflight");
+$("connect").onclick = () => {
+  const id = numberOrNull("motorId");
+  if (!multi) return call("connect", { id });
+  if (target !== "both") return call("connect", { hand: target, port: chosen[target] || null, id });
+  const ports = {};
+  for (const h of HANDS) if (!stateOf(h).connected) ports[h] = chosen[h] || null;
+  return call("connect", { hand: "both", ports, id });
+};
+$("refreshPorts").onclick = () => refreshPorts();
+$("handFilter").onchange = (ev) => { logEl.dataset.only = ev.target.value; };
+$("disconnect").onclick = () => act("disconnect");
+$("preflight").onclick = () => act("preflight");
 const moveBody = (extra = {}) => ({ speed: numberOrNull("speedRange"), strength: numberOrNull("strengthRange"), ...extra });
-$("open").onclick = () => call("open", moveBody());
-$("close").onclick = () => call("close", moveBody());
-$("go").onclick = () => call("go", moveBody({ to: numberOrNull("angle") }));
-$("zero").onclick = () => call("zero");
+$("open").onclick = () => act("open", moveBody());
+$("close").onclick = () => act("close", moveBody());
+$("go").onclick = () => act("go", moveBody({ to: numberOrNull("angle") }));
+$("zero").onclick = () => act("zero");
 $("angleRange").oninput = (ev) => { $("angle").value = ev.target.value; };
 $("angleRange").onchange = () => { if ($("onRelease").checked && !$("go").disabled) $("go").click(); };
 $("angle").oninput = (ev) => { if (ev.target.value !== "") $("angleRange").value = ev.target.value; };
@@ -443,8 +746,9 @@ $("ask").addEventListener("cancel", (ev) => ev.preventDefault());
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$("ask").open) call("stop"); });
 $("showSteps").onchange = (ev) => logEl.classList.toggle("hide-steps", !ev.target.checked);
 function logText() {
-  const head = ["# dex1 gui log", `# saved ${new Date().toISOString()}`, `# transport ${state.transport || "-"}, motor id ${state.motor_id ?? "-"}`,
-                `# jsonl log ${state.log_path || "-"}`, `# language ${LANG}`, ""];
+  const first = stateOf(targetNames()[0]);
+  const head = ["# dex1 gui log", `# saved ${new Date().toISOString()}`, `# transport ${first.transport || "-"}, motor id ${first.motor_id ?? "-"}`,
+                ...HANDS.map((h) => `# ${handName(h) || h}: ${stateOf(h).port || "-"}, jsonl log ${stateOf(h).log_path || "-"}`), `# language ${LANG}`, ""];
   return head.concat(saved).join("\n") + "\n";
 }
 $("clear").onclick = () => { logEl.replaceChildren(); saved.length = 0; updateCount(); };

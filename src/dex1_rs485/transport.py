@@ -23,6 +23,14 @@ class Transport(ABC):
     @abstractmethod
     def close(self) -> None: ...
 
+    def description(self) -> str:
+        """Where it is connected (a port name), for the log view; empty when there is nothing to say."""
+        return ""
+
+    def link_fix(self) -> str:
+        """What to check when the link stage fails; empty means the ESP-Prog wiring advice."""
+        return ""
+
     def check_environment(self) -> tuple[bool, str, str]:
         """(ok, detail, how to fix) for the preflight's first stage."""
         return True, "n/a", ""

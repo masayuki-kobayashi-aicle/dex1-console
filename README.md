@@ -18,7 +18,7 @@ The repository is `dex1-console`; the Python package is `dex1-rs485` and the com
 
 ## Status
 
-Measured on **one right hand (id 7)**, 6 Mbaud, on a Linux host and on a Mac (full stroke on both).
+Measured on **one right hand (id 7)**, 6 Mbaud, on a Linux host and on a Mac (full stroke on both; through the official box on a Mac: preflight and open / close, see docs/box.md).
 Unverified: the left hand, other ids, long runs and thermal behaviour (see [docs/wiring.md](docs/wiring.md)). The default safety limits come from that one hand.
 
 ## Install
@@ -27,11 +27,12 @@ Unverified: the left hand, other ids, long runs and thermal behaviour (see [docs
 git clone https://github.com/masayuki-kobayashi-aicle/dex1-console.git
 cd dex1-console
 pip install -e ".[espprog]"          # real adapter (pyftdi, pyserial)
+pip install -e ".[box]"              # official expansion box (pyserial; pyusb on macOS)
 pip install -e ".[espprog,rerun]"    # plus Rerun export
 pip install -e ".[dev]"              # tests
 ```
 
-macOS needs libusb (`brew install libusb`). Linux needs permission for the USB device (udev rule or sudo).
+Python 3.11 or newer is required (with uv: `uv venv --python 3.12 <venv>`). macOS needs libusb (`brew install libusb`) for the ESP-Prog and for the box (the box needs one USB vendor request before it answers on macOS; `[box]` pulls pyusb there). Linux needs permission for the USB device (udev rule or sudo).
 
 ## Quick start
 
@@ -50,6 +51,16 @@ dex1 export-rerun LOG.jsonl --label "dex1 demo" -o demo.rrd [--video clip.mp4 --
 
 Try everything without hardware: add `--transport mock`.
 
+With the official expansion box (24 V AC adapter on, one hand on CH1 or CH2), add `--transport box`; every command above works the same:
+
+```sh
+dex1 probe --transport box                          # read-only; finds the port by asking each one
+dex1 gui --transport box                            # the same web GUI in your browser
+dex1 gui --transport box --box-port /dev/cu.usbmodem1101   # name the port yourself (needed when both hands answer as id 7)
+```
+
+Port names, the auto-detect rule and what has and has not been measured: [docs/box.md](docs/box.md).
+
 Messages are in English or Japanese: `--lang ja` (or `lang = "ja"` in the config, or `DEX1_LANG=ja`). The default `auto` follows the
 locale. Logs and `--help` stay in English.
 
@@ -59,7 +70,8 @@ over temperature, tracking error, MError) brakes automatically.
 
 The GUI (`dex1 gui`, add `--no-open` to keep the browser closed, `--port N`; English or Japanese with the EN / 日本語 switch)
 has connect (with a motor id 0-15), preflight, open / close, a position slider, a speed slider, a strength slider, STOP and
-auto zero. It shows the hand's position, temperature, voltage and raw torque, and every exchange as it happens, in a log that is
+auto zero. With the expansion box it manages **both hands** in one page (Hand 1 / Hand 2 / Both, each on its own port; see
+[docs/box.md](docs/box.md)). It shows the hand's position, temperature, voltage and raw torque, and every exchange as it happens, in a log that is
 grouped by job, colour-coded, filterable, and can be saved to a text file. It needs no extra packages.
 
 - *Speed* is the peak speed of the cosine ramp in rad/s; the move time follows from the distance. A peak above
@@ -85,5 +97,6 @@ Apache-2.0 ([LICENSE](LICENSE)). Attribution to Unitree's SDK is in [NOTICE](NOT
 ## Documents
 
 - [docs/wiring.md](docs/wiring.md): pins, MAX3485 naming, DTR/RTS, macOS notes
+- [docs/box.md](docs/box.md): the official expansion box: ports, auto-detect, macOS, what is verified
 - [docs/protocol.md](docs/protocol.md): frames, CRC, scaling
 - [docs/safety.md](docs/safety.md): limits, what was measured, what was not

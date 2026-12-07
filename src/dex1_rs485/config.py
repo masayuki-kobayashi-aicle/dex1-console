@@ -82,7 +82,8 @@ class Limits:
 
 @dataclass(frozen=True)
 class TransportConfig:
-    kind: str = "espprog"  # "espprog" or "mock"
+    kind: str = "espprog"  # "espprog", "box" (Unitree's expansion box) or "mock"
+    port: str = "auto"  # box: the serial port of the channel, e.g. /dev/cu.usbmodem31601; "auto" asks every candidate port
     port_b: str = "auto"  # ESP-Prog channel B (UART receive side): "auto" finds it, or a path such as /dev/ttyUSB1
     ftdi_url: str = "ftdi://ftdi:2232h/1"  # ESP-Prog channel A, bit-banged transmit + direction
     baud: int = 6_000_000
