@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-07, pre-release)
 
 - Official expansion box: `--transport box` (CH1 / CH2, `pip install -e ".[box]"`; on macOS one WCH vendor request is sent so the box answers), with port auto-detect and `--box-port`. See docs/box.md for what has and has not been measured.
 - `dex1 gui --transport box` manages both hands in one page (Hand 1 / Hand 2 / Both), each on its own port, with the steps (connect, setup, move) shown and the reason a button is locked.
