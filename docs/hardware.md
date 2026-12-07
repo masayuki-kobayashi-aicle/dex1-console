@@ -27,7 +27,10 @@ Stated by the author on 2026-12-07 (from memory, not measured or checked against
 and the hand runs on **24 V** (the author suggests taking it from the G1's supply; the current is not known). Measured here: 24.0-24.5 V at
 the hand while it ran, 6 Mbaud RS485, motor id 7 on every hand tested.
 
-Still **not documented**: which pin of the XT30 2+2 is RS485 A, B, power and ground, and the supply current.
+Pin use, stated by the author on 2026-12-07 (inferred from wire thickness, not checked by Claude against the hand): the **XT30 part is power and
+ground** (the thick wires), and the **2-pin signal part of the 2+2 is RS485 A and B**.
+
+Still **not documented**: which of the two signal pins is A and which is B, and the supply current.
 
 ## Set-up A: ESP-Prog + MAX3485 (`--transport espprog`, default)
 
@@ -72,5 +75,5 @@ flowchart LR
 
 ## Not covered / unverified
 
-The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, the XT30 2+2 pin assignment, and the supply current.
+The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, which signal pin is A and which is B, and the supply current.
 Wire colours: the author said on 2026-12-07 that colours do not matter and gave none; none are recorded.
