@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-07, pre-release)
 
 - Safety: `dex1 move` and `dex1 cycle` on a real transport now run the preflight first (the zero and the visual check live in one process only); without a terminal they send nothing and exit 2. `--transport mock` is unchanged.
 - Safety: the visual check passes only on an explicit `y` / yes (it used to treat Enter as yes). The GUI's Yes button still works.
