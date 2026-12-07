@@ -8,6 +8,8 @@ No expansion box and no vendor SDK are needed. Zero runtime dependencies for the
 
 The repository is `dex1-console`; the Python package is `dex1-rs485` and the command is `dex1`.
 
+> Hardware overview, official Unitree links and a step-by-step runbook: [docs/hardware.md](docs/hardware.md), [docs/runbook.md](docs/runbook.md). LLM agents: read [AGENTS.md](AGENTS.md) first.
+
 > **Not affiliated with Unitree.** The frame layout follows Unitree's public SDK (BSD 3-Clause, see [NOTICE](NOTICE)).
 > Driving the hand without Unitree's own expansion box is an unofficial method and may void its warranty.
 > Use at your own risk: the hand is a powerful actuator. Read [docs/safety.md](docs/safety.md) before the first move.
@@ -96,6 +98,9 @@ Apache-2.0 ([LICENSE](LICENSE)). Attribution to Unitree's SDK is in [NOTICE](NOT
 
 ## Documents
 
+- [AGENTS.md](AGENTS.md): rules for LLM agents (what never to do without a person)
+- [docs/hardware.md](docs/hardware.md): the whole set-up, diagrams, official Unitree links
+- [docs/runbook.md](docs/runbook.md): power-on to first open / close, with the steps that need a person
 - [docs/wiring.md](docs/wiring.md): pins, MAX3485 naming, DTR/RTS, macOS notes
 - [docs/box.md](docs/box.md): the official expansion box: ports, auto-detect, macOS, what is verified
 - [docs/protocol.md](docs/protocol.md): frames, CRC, scaling

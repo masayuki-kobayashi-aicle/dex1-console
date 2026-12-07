@@ -11,7 +11,7 @@ The package needs **Python 3.11 or newer**. `uv venv` without `--python` may pic
 
 ```sh
 uv venv --python 3.12 <venv>
-uv pip install -p <venv> -e "<repo>/packages/dex1-rs485[box]"
+uv pip install -p <venv> -e ".[box]"          # run from the repository root
 brew install libusb                    # macOS: the box needs one USB request before it answers (see "macOS: why pyusb")
 <venv>/bin/dex1 --help          # --transport must list: espprog, box, mock
 ```
@@ -60,8 +60,7 @@ the serial port is the only way to tell them apart, and each hand has its own po
 - **"No, the other hand closed"** in the calibration dialog means the ports are swapped: it sends "no" (the zero is not kept, the preflight
   fails) and writes a warning in the log. Then pick the other port for that hand.
 - **Motor error (MError)**: each card shows the last MError (hex; red when not 0) and, while one is non-zero on a connected hand, a banner
-  names the hand. Only the meaning of `0x8` is known here (unplug the box's AC adapter, wait 5 seconds, plug it in again; see the
-  gripper preflight docs); other codes are shown with "meaning not known here". The values come from the replies the hand sends while
+  names the hand. Only the meaning of `0x8` is known here (unplug the box's AC adapter, wait 5 seconds, plug it in again; this comes from Unitree's `gripper_preflight.sh`, which is not in this repository); other codes are shown with "meaning not known here". The values come from the replies the hand sends while
   it is being used; **nothing polls an idle hand**, so a hand that is not being talked to shows its last value.
 - **Steps on the page** (both pages): a bar at the top shows 1 Connect, 2 Setup (preflight), 3 Move, with the finished steps marked and the
   step to do now highlighted, and one line says what to do next. A locked card or button says why in a line under it (connect first, preflight
@@ -84,8 +83,7 @@ a candidate.
 
 On macOS the box's `1a86:55ec` binds to Apple's generic CDC driver. That driver never sends the vendor request that WCH's Linux
 driver (`ch343.c`, chip type CH346C mode 2) sends when a port is opened: `bmRequestType 0x40, bRequest 0xC1, wValue 0x01 | port << 8`
-(and `0x02 | port << 8` on close). Without it the two ports stay silent and stop taking data after a few KB (the 2026-11-05 records in
-`docs/hardware/end-effector/rcom-exp-box-spec.md`). `BoxTransport` sends the "open" request for both ports through pyusb and
+(and `0x02 | port << 8` on close). Without it the two ports stay silent and stop taking data after a few KB (seen on 2026-11-05; the author's notes are not in this repository). `BoxTransport` sends the "open" request for both ports through pyusb and
 libusb before it opens the serial ports (`box.enable_ports()`, macOS only; it needs no root). It stays in effect until the
 box is replugged, so repeating it is harmless. The request is copied from WCH's driver source, not from a Unitree or WCH document for this box.
 
