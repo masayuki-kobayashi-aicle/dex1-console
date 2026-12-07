@@ -23,8 +23,11 @@ RS485 frames directly.
 | Payload | 1 to 5 kg |
 | Control modes (motor) | position, velocity, torque, stiffness, damping |
 
-Not on those pages, and **not documented in this repository either**: the hand's connector and pinout, wire colours, the supply
-current. Measured here: 24.0-24.5 V at the hand while it ran, 6 Mbaud RS485, motor id 7 on every hand tested.
+Stated by the author on 2026-12-07 (from memory, not measured or checked against a datasheet by Claude): the hand's connector is **XT30 2+2**,
+and the hand runs on **24 V** (the author suggests taking it from the G1's supply; the current is not known). Measured here: 24.0-24.5 V at
+the hand while it ran, 6 Mbaud RS485, motor id 7 on every hand tested.
+
+Still **not documented**: which pin of the XT30 2+2 is RS485 A, B, power and ground, and the supply current.
 
 ## Set-up A: ESP-Prog + MAX3485 (`--transport espprog`, default)
 
@@ -34,13 +37,14 @@ flowchart LR
     EP -- "ch A: data + EN (TDI, TMS)" --> MAX["MAX3485 board<br/>(RXD = input, TXD = output)"]
     MAX -- "ch B: received data (ESP_TXD)" --> EP
     MAX -- "RS485 A / B + common ground" --> HAND["Dex1-1 hand<br/>(id 7, 6 Mbaud)"]
-    PSU["Hand power<br/>(24.0-24.5 V read back from the hand;<br/>the source is not documented here)"] --> HAND
+    PSU["Hand power 24 V<br/>(24.0-24.5 V read back from the hand;<br/>the author suggests the G1's supply, current unknown)"] --> HAND
 ```
 
 - Channel A writes the data and the driver-enable line as one clocked stream; channel B is a plain UART used only to receive. Pins: [wiring.md](wiring.md).
 - The MAX3485 board's RXD terminal is its **input**, TXD its **output**. Wiring them the other way round is the easy mistake.
 - One ESP-Prog serves **one hand** (one bus, one id) with this software. Two hands on one ESP-Prog is not implemented or tested.
-- How the MAX3485 board and the ESP-Prog are powered, and the ESP-Prog's voltage jumper, are **not documented here**. Ask the person who built the adapter.
+- Power (stated by the author, 2026-12-07): the ESP-Prog is powered over USB, its voltage jumper is on **3V3**, and the MAX3485 board is powered **from the ESP-Prog**.
+  Not checked by Claude against the actual board, and the MAX3485 board's own supply voltage is not recorded separately.
 
 ## Set-up B: Unitree expansion box (`--transport box`)
 
@@ -56,7 +60,7 @@ flowchart LR
 - Each channel appears as its own USB serial port, so **two hands** can run side by side (`dex1 gui --transport box`: Hand 1 / Hand 2 / Both).
 - Both hands answer as motor id 7, so the port is the only way to tell them apart. Which port is the right hand is **not known to the software**
   and changes between set-ups; a person finds out by watching which hand closes. See [box.md](box.md).
-- Cabling between the box and the hand (connector names, whether the hand's power comes through the box) is **not documented here**.
+- The box can supply the hand's power (stated by the author, 2026-12-07; not checked by Claude). The box-side connector names are **not documented here**.
 - On macOS the box needs one USB vendor request before it answers; the package sends it (needs `pyusb` and `libusb`, `pip install -e ".[box]"`).
 
 ## How you know it is wired right
@@ -68,4 +72,5 @@ flowchart LR
 
 ## Not covered / unverified
 
-The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, and any pinout or colour table.
+The left hand, ids other than 7, two hands on one ESP-Prog, long or repeated runs (thermal), anything about the box beyond what [box.md](box.md) records, the XT30 2+2 pin assignment, and the supply current.
+Wire colours: the author said on 2026-12-07 that colours do not matter and gave none; none are recorded.
