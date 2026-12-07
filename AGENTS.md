@@ -15,12 +15,12 @@ Limits and what was measured: [docs/safety.md](docs/safety.md).
 ## Never, without a person watching the hand
 
 - **Never answer the calibration question** ("are the fingers fully closed?") yourself. It is the one check that needs eyes on the hand.
-  Do not pipe `yes` or `n`/Enter into `dex1 preflight` or `dex1 console`, and do not fake a terminal to get past it. Enter means *yes*.
+  Do not pipe `y` into `dex1 preflight`, `dex1 console`, `dex1 move` or `dex1 cycle`, and do not fake a terminal to get past it. Only an explicit `y` counts as yes; Enter does not.
 - **Never use `--skip-preflight`**, and never loosen a limit in the config (`max_speed_rad_s`, `max_temp_c`, `open_limit_rad`, ...)
   to make an error go away. An error is the tool refusing to move; report it.
-- **Never run `dex1 move` or `dex1 cycle` as the first thing after power-on.** They do **not** run the preflight or the zero (the auto-zero
-  offset exists only inside one process). Use `dex1 gui` or `dex1 console`, which gate moves on a passed preflight, or have a person confirm
-  the hand position first.
+- **`dex1 move` and `dex1 cycle` run the preflight themselves** on a real transport (the zero exists only inside one process), so they
+  also stop at the calibration question and need a real terminal; without one they send nothing and exit with code 2. With `--transport mock`
+  they run at once. Prefer `dex1 gui` or `dex1 console`. (Releases up to 0.2.0 skipped the preflight: do not trust an older install.)
 - **Never start a move unless a person has said the fingers are clear.** Preflight and every move after it move the hand.
 - **Never guess which hand or port is which.** Both Dex1-1 hands answer as motor id 7. "CH1 is right, CH2 is left" is not reliable (see
   docs/box.md); the macOS mapping is inferred only. A person identifies the hand by watching which one closes.

@@ -21,7 +21,7 @@ VOLT_RANGE = (22.0, 26.0)
 PREFLIGHT_MAX_TEMP_C = 50
 SMALL_MOVE_RAD = 0.5
 PREFLIGHT_STAGES = 5  # a run that passed has this many stages
-NO_ANSWERS = ("n", "no", "いいえ", "ｎ")
+YES_ANSWERS = ("y", "yes", "はい", "ｙ")  # only an explicit yes passes: Enter, a typo or an empty answer all fail
 
 
 @dataclass(frozen=True)
@@ -78,7 +78,7 @@ def run_preflight(ctrl: Controller, io: Prompter) -> list[Stage]:
     if not zero.ok:
         record(Stage(t("st_cal"), False, zero.reason, t("cal_fix")))
         return stages
-    if io.ask(t("cal_ask")).strip().lower() in NO_ANSWERS:  # the only question: a look at the hand
+    if io.ask(t("cal_ask")).strip().lower() not in YES_ANSWERS:  # the only question: a look at the hand
         ctrl.link.zero_rad = old_zero  # do not keep a zero found at a stop that is not the closed position
         record(Stage(t("st_cal"), False, t("cal_not_closed"), t("cal_fix")))
         return stages

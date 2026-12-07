@@ -1,3 +1,5 @@
+import pytest
+
 from dex1_rs485.cli import main
 
 
@@ -58,3 +60,31 @@ def test_gui_passes_no_log_to_the_server(monkeypatch, tmp_path):
     base = ["--transport", "mock", "--log-dir", str(tmp_path), "gui", "--no-open"]
     assert run(*base) == 0 and seen["write_log"] is True
     assert run(*base, "--no-log") == 0 and seen["write_log"] is False
+
+
+def test_move_on_a_real_transport_needs_a_terminal_and_sends_nothing(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("sys.stdin.isatty", lambda: False, raising=False)
+    monkeypatch.setattr("dex1_rs485.cli.make_transport", lambda cfg: pytest.fail("a transport was opened"))
+    for cmd in (["move", "--to", "1.0"], ["cycle"]):
+        assert run("--transport", "espprog", "--log-dir", str(tmp_path), *cmd) == 2
+    assert "Nothing was sent" in capsys.readouterr().out
+
+
+def _real_transport_on_a_mock_hand(monkeypatch, answer):
+    from dex1_rs485.mock import MockHand
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True, raising=False)
+    monkeypatch.setattr("dex1_rs485.cli.make_transport", lambda cfg: MockHand(cfg.hand.motor_id))
+    monkeypatch.setattr("builtins.input", lambda prompt="": answer)
+
+
+def test_move_on_a_real_transport_runs_the_preflight_first(tmp_path, monkeypatch, capsys):
+    _real_transport_on_a_mock_hand(monkeypatch, "y")
+    assert run("--transport", "espprog", "--log-dir", str(tmp_path), "move", "--to", "1.0", "--ramp-s", "1") == 0
+    out = capsys.readouterr().out
+    assert "PASS  5 motion" in out and out.index("PASS  5 motion") < out.index("[1/1]")  # the preflight came first
+
+
+def test_a_no_to_the_visual_check_stops_move_before_it_moves(tmp_path, monkeypatch, capsys):
+    _real_transport_on_a_mock_hand(monkeypatch, "")  # Enter is not a yes
+    assert run("--transport", "espprog", "--log-dir", str(tmp_path), "move", "--to", "1.0", "--ramp-s", "1") == 1
+    assert "[1/1]" not in capsys.readouterr().out
