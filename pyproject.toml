@@ -22,7 +22,7 @@ Issues = "https://github.com/masayuki-kobayashi-aicle/dex1-console/issues"
 [project.optional-dependencies]
 espprog = ["pyftdi>=0.55", "pyserial>=3.5"]
 box = ["pyserial>=3.5", "pyusb>=1.2; sys_platform == 'darwin'"]
-rerun = ["rerun-sdk==0.43.2"]
+rerun = ["rerun-sdk==0.45.0"]
 dev = ["pytest>=8"]
 
 [project.scripts]
