@@ -70,8 +70,8 @@ CATALOG = {  # key: (English, Japanese). Placeholders use str.format.
                      "id {id}、MError {m:#x}、温度 {c}/{k} ℃、{v:.1f} V"),
     "state_fix": ("MError 0x8: unplug the AC adapter, wait 5 s. High temperature: let it cool. Check the supply voltage.",
                   "MError 0x8 は AC アダプタを抜いて 5 秒待つ。温度が高いときは冷ます。電源電圧も確認する"),
-    "cal_ask": ("  Visual check: the hand closed itself. Are the fingers fully closed? [Enter = yes, n = no] ",
-                "  目視確認: ハンドが自分で閉じた。指は閉じ切っていますか？ [Enter = はい、n = いいえ] "),
+    "cal_ask": ("  Visual check: the hand closed itself. Are the fingers fully closed? [y = yes, anything else = no] ",
+                "  目視確認: ハンドが自分で閉じた。指は閉じ切っていますか？ [y = はい、それ以外 = いいえ] "),
     "cal_not_closed": ("the operator saw the fingers not fully closed; the zero was not kept",
                        "操作者が「閉じ切っていない」と見た。ゼロは採用しない"),
     "cal_auto": (" (closed by itself, travelled {travel:.3f} rad)", "（自動で閉じた、移動量 {travel:.3f} rad）"),
@@ -133,9 +133,13 @@ CATALOG = {  # key: (English, Japanese). Placeholders use str.format.
                     "Run it in a terminal window, not through a pipe, a script or an IDE's '!' command.",
                     "このコマンドは質問をするので、対話できるターミナルが必要です（標準入力が端末ではない）。"
                     "パイプ、スクリプト、IDE の「!」コマンドではなく、ターミナルのウィンドウで実行してください。"),
+    "moves_need_terminal": ("move and cycle run the preflight first, which asks a person to look at the hand, so they need an interactive "
+                            "terminal (stdin is not a terminal). Nothing was sent. Use `dex1 gui` or `dex1 console`.",
+                            "move と cycle は先にプリフライトを行い、人がハンドを見て答える必要があるため、対話端末が要る（stdin が端末ではない）。"
+                            "何も送っていない。`dex1 gui` か `dex1 console` を使う"),
     "input_closed": ("\ninput closed during the preflight; nothing was moved", "\nプリフライト中に入力が閉じた。ハンドは動かしていない"),
-    "pf_start_failed": ("preflight FAILED; fix it and start again (--skip-preflight to bypass)",
-                        "プリフライト NG。直してからもう一度起動する（--skip-preflight で省略できる）"),
+    "pf_start_failed": ("preflight FAILED; fix the cause and start again",
+                        "プリフライト NG。原因を直してからもう一度起動する"),
     "wrote": ("wrote {out} ({n} rows)", "{out} に書き出した（{n} 行）"),
     "error": ("error: {e}", "エラー: {e}"),
     # gui

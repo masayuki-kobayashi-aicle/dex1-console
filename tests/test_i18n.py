@@ -32,7 +32,7 @@ def test_language_is_resolved_from_the_environment(monkeypatch):
 
 def test_preflight_and_console_speak_japanese(ctrl):
     set_language("ja")
-    io = ScriptedPrompter(["", "", "h", "bogus", "q"])
+    io = ScriptedPrompter(["y", "", "h", "bogus", "q"])
     stages = run_preflight(ctrl, io)
     assert all(s.ok for s in stages) and stages[0].name == t("st_env") == "1 環境"
     Console(ctrl, Config(), io, log_on=False).loop()

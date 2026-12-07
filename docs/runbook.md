@@ -39,7 +39,7 @@ Good: `id=7 OK  q=...  temp .../... C  ... V  MError 0x0`. Nothing moved.
 
 ## 4. First move: **PERSON**
 
-Use the GUI (or `dex1 console`). Do not start with `dex1 move` or `dex1 cycle`: they skip the preflight and the zero.
+Use the GUI (or `dex1 console`). `dex1 move` and `dex1 cycle` also run the preflight first (releases up to 0.2.0 skipped it), so they stop at the same question and need a terminal.
 
 ```sh
 dex1 gui                          # ESP-Prog
@@ -49,7 +49,7 @@ dex1 gui --transport box --box-port /dev/cu.usbmodemXXXX   # box, one hand on a 
 
 1. **Connect** (motor id 7).
 2. **Run preflight.** Five stages. In stage 4 **the hand closes by itself**, slowly, until the finger stops. A question appears: look at the hand and answer.
-   - fingers fully closed: **Yes** (the zero is kept; a small test move follows)
+   - fingers fully closed: **Yes** (terminal: type `y`; Enter is *no*) (the zero is kept; a small test move follows)
    - something in the way or not closed: **No** (the old zero is restored, the preflight fails; clear the hand and rerun)
    - box with two hands: the question names the hand and its port. "No, the other hand closed" means the ports are swapped; pick the other port.
 3. **Move**: Open, Close, or an angle with Go. STOP (or `Esc`) brakes at once. The buttons stay locked until the preflight passed.

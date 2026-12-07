@@ -105,10 +105,26 @@ def cmd_preflight(cfg: Config, args) -> int:
     return 0 if len(stages) == PREFLIGHT_STAGES and all(s.ok for s in stages) else 1
 
 
+def preflight_passed(ctrl: Controller) -> bool:
+    """The zero and the visual check live in one process only, so a move command runs the preflight itself first."""
+    try:
+        stages = run_preflight(ctrl, TerminalPrompter())
+    except EOFError:
+        print(t("input_closed"))
+        return False
+    return len(stages) == PREFLIGHT_STAGES and all(s.ok for s in stages)
+
+
 def run_moves(cfg: Config, args, targets: list[float], prefix: str) -> int:
+    real = cfg.transport.kind != "mock"
+    if real and not sys.stdin.isatty():  # the preflight asks a person to look at the hand; without one, nothing is sent
+        print(t("moves_need_terminal"))
+        return 2
     ctrl = open_controller(cfg, prefix if args.log else None)
     code = 0
     try:
+        if real and not preflight_passed(ctrl):
+            return 1
         for i, target in enumerate(targets, start=1):
             result = ctrl.move_to(target, args.ramp_s)
             print(f"[{i}/{len(targets)}] {result.start_rad:.3f} -> {result.end_rad:.3f} rad (peak {result.peak_rad:.3f})"
@@ -179,7 +195,7 @@ def build_parser() -> argparse.ArgumentParser:
     st.set_defaults(fn=None)
     add("probe", cmd_probe, "one state query; exit 0 if the hand answers")
     c = add("console", cmd_console, "interactive console (preflight first)")
-    c.add_argument("--skip-preflight", action="store_true")
+    c.add_argument("--skip-preflight", action="store_true", help="development only: skip the safety check; never use it on a hand a person is not watching")
     add("preflight", cmd_preflight, "connection, state, calibration, motion check")
     m = add("move", cmd_move, "move to an absolute angle and brake")
     m.add_argument("--to", type=float, required=True, help="output-axis angle in rad")
@@ -190,7 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
     g = add("gui", cmd_gui, "web GUI on 127.0.0.1: buttons and a live log view")
     g.add_argument("--port", type=int, default=8765, help="port on 127.0.0.1 (default 8765; 0 picks a free one)")
     g.add_argument("--no-open", action="store_true", help="do not open the browser")
-    g.add_argument("--skip-preflight", action="store_true", help="allow moves without a passed preflight")
+    g.add_argument("--skip-preflight", action="store_true", help="development only: allow moves without a passed preflight; never use it on a hand a person is not watching")
     e = add("export-rerun", cmd_export, "JSONL log -> Rerun .rrd")
     e.add_argument("log_file", type=Path)
     e.add_argument("-o", "--output", type=Path, required=True)

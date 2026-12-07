@@ -43,7 +43,7 @@ class WebPrompter:
             entry = self._pending.get(qid)
         if entry is None:
             return False
-        entry[1][0] = "n" if value == "no" else ""  # "n" is what the terminal flow treats as a refusal; Enter is ""
+        entry[1][0] = "n" if value == "no" else "y"  # the terminal flow accepts only an explicit "y"
         entry[0].set()
         return True
 

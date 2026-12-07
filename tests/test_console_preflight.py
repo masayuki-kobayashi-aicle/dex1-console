@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from dex1_rs485.config import Config
 from dex1_rs485.console import Console
 from dex1_rs485.i18n import t
@@ -8,7 +10,7 @@ from dex1_rs485.prompter import ScriptedPrompter
 
 
 def test_preflight_passes_on_a_healthy_mock(ctrl):
-    io = ScriptedPrompter([""])
+    io = ScriptedPrompter(["y"])
     stages = run_preflight(ctrl, io)
     assert len(stages) == PREFLIGHT_STAGES and all(s.ok for s in stages), [s for s in stages if not s.ok]
 
@@ -27,7 +29,7 @@ def test_preflight_stops_when_the_hand_is_silent(ctrl, hand):
 
 
 def test_preflight_closes_by_itself_and_asks_only_for_a_look(ctrl):
-    io = ScriptedPrompter([""])
+    io = ScriptedPrompter(["y"])
     stages = run_preflight(ctrl, io)
     assert io.answers == []  # one question, and it is the visual check
     assert [s for s in io.said if s.lstrip().startswith(("Visual check", "Safety"))] == [t("cal_ask")]
@@ -39,6 +41,19 @@ def test_a_no_to_the_visual_check_fails_and_restores_the_zero(ctrl):
     stages = run_preflight(ctrl, ScriptedPrompter(["n"]))
     assert stages[-1].name == "4 calibration" and not stages[-1].ok and len(stages) == 4
     assert ctrl.link.zero_rad == 0.25
+
+
+@pytest.mark.parametrize("answer", ["", " ", "yep", "ok", "nn"])
+def test_only_an_explicit_yes_passes_the_visual_check(ctrl, answer):
+    ctrl.link.zero_rad = 0.25
+    stages = run_preflight(ctrl, ScriptedPrompter([answer]))
+    assert stages[-1].name == "4 calibration" and not stages[-1].ok and len(stages) == 4
+    assert ctrl.link.zero_rad == 0.25
+
+
+@pytest.mark.parametrize("answer", ["y", "Y", "yes", "はい"])
+def test_an_explicit_yes_passes_the_visual_check(ctrl, answer):
+    assert all(s.ok for s in run_preflight(ctrl, ScriptedPrompter([answer])))
 
 
 def test_console_commands(ctrl, tmp_path):

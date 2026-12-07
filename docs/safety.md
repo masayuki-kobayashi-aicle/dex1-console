@@ -13,7 +13,10 @@ The hand can pinch and break things. Keep fingers clear, keep a hand on the powe
 | max_missed_replies | 3 | abort after this many silent frames in a row |
 | max_speed_rad_s | 1.5 | peak speed of the cosine ramp; shorter times are stretched |
 
-Every move ends with a brake, also after Ctrl-C and after any error.
+Every move ends with a brake, also after Ctrl-C and after any error. "Brake" (status 0) **locks** the finger where it is; it is not
+torque-off. The preflight is stricter than the config: it refuses a case/coil temperature above 50 C (`max_temp_c` 60 aborts a move that is
+already running). `dex1 move` / `dex1 cycle` run the preflight first on a real transport; the visual check passes only on an explicit `y` / yes.
+Stop with Ctrl-C, `Esc` or the red STOP button in the GUI; the last resort is pulling the power (the box's 24 V AC adapter, or the hand supply).
 
 ## Strength, speed and auto zero
 

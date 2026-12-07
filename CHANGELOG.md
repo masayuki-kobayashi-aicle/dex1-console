@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Safety: `dex1 move` and `dex1 cycle` on a real transport now run the preflight first (the zero and the visual check live in one process only); without a terminal they send nothing and exit 2. `--transport mock` is unchanged.
+- Safety: the visual check passes only on an explicit `y` / yes (it used to treat Enter as yes). The GUI's Yes button still works.
+- The preflight failure message no longer suggests `--skip-preflight`; the flag's help says development only.
+- Docs: `AGENTS.md`, `docs/hardware.md`, `docs/runbook.md`.
+
 ## 0.2.0 (2026-12-07, pre-release)
 
 - Official expansion box: `--transport box` (CH1 / CH2, `pip install -e ".[box]"`; on macOS one WCH vendor request is sent so the box answers), with port auto-detect and `--box-port`. See docs/box.md for what has and has not been measured.
