@@ -19,13 +19,14 @@ RS485 frames directly.
 |---|---|
 | Type | parallel two-finger gripper, one Unitree M4010 motor |
 | Weight / size | 550 g, 143 x 78 x 67 mm |
-| Max opening / speed | 90 mm, 150 mm/s |
-| Payload | 1 to 5 kg |
+| Stroke | 90 mm |
+| Grip force | 5 to 120 N (adjustable) |
+| Speed | 50 to 375 mm/s (adjustable) |
 | Control modes (motor) | position, velocity, torque, stiffness, damping |
 
-A second official table, pasted by the author on 2026-12-07 (page not named), gives the same size, weight and 90 mm stroke, but different
-speed and force figures: **grip force 5 to 120 N (adjustable)** and **speed 50 to 375 mm/s (adjustable)**. The page above says 150 mm/s and a
-1 to 5 kg payload. The two disagree and nobody has checked which is current; do not rely on either number for a design decision.
+The author chose this spec table on 2026-12-07 (pasted from the official site; page not named). An earlier paste of the support page said
+150 mm/s and a 1 to 5 kg payload; those two figures are dropped, because the two sources disagreed and the author picked this one.
+Claude has not checked either against the live site (it refuses automated fetches).
 
 Stated by the author on 2026-12-07 (from memory, not measured or checked against a datasheet by Claude): the hand's connector is **XT30 2+2**,
 and the hand runs on **24 V** (the author suggests taking it from the G1's supply; the current is not known). Measured here: 24.0-24.5 V at
